@@ -3,10 +3,12 @@
 import { ThemeProvider } from '@/lib/theme-context'
 import { CartProvider } from '@/lib/cart-context'
 import { ScheduleProvider } from '@/lib/schedule-context'
+import { AuthProvider } from '@/lib/auth-context'
 import { Toaster } from 'react-hot-toast'
 
 export default function Providers({ children }: { children: React.ReactNode }) {
   return (
+    <AuthProvider>
     <ThemeProvider>
       <CartProvider>
         <ScheduleProvider>
@@ -26,5 +28,6 @@ export default function Providers({ children }: { children: React.ReactNode }) {
         </ScheduleProvider>
       </CartProvider>
     </ThemeProvider>
+    </AuthProvider>
   )
 }

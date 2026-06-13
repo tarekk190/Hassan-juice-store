@@ -15,7 +15,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
         {label && (
           <label
             htmlFor={inputId}
-            className="text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300"
+            className="text-xs font-semibold uppercase tracking-wider text-muted"
           >
             {label}
           </label>
@@ -25,7 +25,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(
           id={inputId}
           className={cn(
             'input-base',
-            error && 'border-red-500 focus:border-red-500',
+            error && 'border-red-500 focus:border-red-500 focus:ring-red-500/15',
             className
           )}
           aria-invalid={!!error}

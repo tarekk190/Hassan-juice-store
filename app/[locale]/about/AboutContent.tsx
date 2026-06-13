@@ -7,7 +7,6 @@ import { ArrowRight, Leaf, Globe, Heart, Zap } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import AnimateOnScroll from '@/components/ui/AnimateOnScroll'
 import { StaggerContainer, staggerItem } from '@/components/ui/AnimateOnScroll'
-import LiquidWave from '@/components/home/LiquidWave'
 
 const team = [
   {
@@ -40,40 +39,37 @@ export default function AboutContent() {
 
   return (
     <div>
-      {/* Hero — BLACK */}
-      <section className="relative min-h-[70vh] flex items-center bg-black text-white overflow-hidden">
+      {/* Hero */}
+      <section className="relative min-h-[70vh] flex items-center text-white overflow-hidden" style={{ backgroundColor: '#0D1F0E' }}>
         <Image
           src="https://images.unsplash.com/photo-1610970881699-d43fe6b862f8?w=1920&h=1080&auto=format&fit=crop&q=80"
           alt=""
           fill
-          className="object-cover opacity-25"
+          className="object-cover opacity-20"
           priority
           sizes="100vw"
         />
         <div className="container-main max-w-4xl relative z-10 py-16 md:py-24">
           <AnimateOnScroll direction="up">
-            <p className="text-xs font-semibold tracking-[0.3em] uppercase text-zinc-500 mb-4 md:mb-6">
-              — {t('hero.eyebrow')}
-            </p>
-            <h1 className="font-serif text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold leading-[0.9] mb-6 md:mb-8">
+            <p className="label-tag text-white/50 mb-4 md:mb-6">— {t('hero.eyebrow')}</p>
+            <h1 className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold leading-[0.95] mb-6 md:mb-8 text-white">
               {t('hero.heading1')}<br />
               {t('hero.heading2')}<br />
-              <span className="italic">{t('hero.headingItalic')}</span>
+              <span className="text-accent">{t('hero.headingItalic')}</span>
             </h1>
-            <p className="text-zinc-400 text-lg leading-relaxed max-w-2xl">
+            <p className="text-white/60 text-lg leading-relaxed max-w-2xl">
               {t('hero.description')}
             </p>
           </AnimateOnScroll>
         </div>
-        <LiquidWave fill="#ffffff" />
       </section>
 
-      {/* Our Philosophy — WHITE */}
-      <section className="section-padding bg-white dark:bg-black overflow-hidden" aria-labelledby="philosophy-heading">
+      {/* Our Philosophy */}
+      <section className="section-padding bg-surface overflow-hidden" aria-labelledby="philosophy-heading">
         <div className="container-main">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-20 items-center">
             <AnimateOnScroll direction="left">
-              <div className="relative aspect-[4/5] overflow-hidden group">
+              <div className="relative aspect-[4/5] overflow-hidden rounded-card group">
                 <Image
                   src="/images/hassan-juices.png"
                   alt="Hassan Fresh Juice — colourful iced drinks on crushed ice"
@@ -81,23 +77,21 @@ export default function AboutContent() {
                   className="object-cover transition-transform duration-700 group-hover:scale-105"
                   sizes="(max-width: 1024px) 100vw, 50vw"
                 />
-                <div className="absolute bottom-6 left-6 rtl:left-auto rtl:right-6 bg-black/80 backdrop-blur-sm border border-white/10 px-5 py-3">
-                  <div className="font-serif text-xl font-black tracking-widest uppercase text-white">HASSAN</div>
-                  <div className="text-xs tracking-[0.4em] uppercase text-white/60 mt-0.5">Fresh Juice</div>
-                  <div className="text-sm text-white/50 mt-1">أكيد أحلى</div>
+                <div className="absolute bottom-6 left-6 rtl:left-auto rtl:right-6 bg-forest/90 backdrop-blur-sm border border-white/10 rounded-[10px] px-5 py-3">
+                  <div className="font-display text-xl font-extrabold tracking-widest text-white">HASSAN</div>
+                  <div className="text-xs tracking-[0.4em] text-white/60 mt-0.5">Fresh Juice</div>
+                  <div className="text-sm text-white/40 mt-1">أكيد أحلى</div>
                 </div>
               </div>
             </AnimateOnScroll>
             <AnimateOnScroll direction="right" delay={0.1}>
               <div>
-                <p className="text-xs font-semibold tracking-[0.3em] uppercase text-zinc-400 mb-4">
-                  — {t('philosophy.eyebrow')}
-                </p>
+                <p className="label-tag mb-4">— {t('philosophy.eyebrow')}</p>
                 <h2 id="philosophy-heading" className="heading-lg mb-6">
                   {t('philosophy.heading')}<br />
-                  <span className="italic">{t('philosophy.headingItalic')}</span>
+                  <span className="text-brand">{t('philosophy.headingItalic')}</span>
                 </h2>
-                <div className="space-y-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                <div className="space-y-4 text-muted leading-relaxed">
                   <p>{t('philosophy.p1')}</p>
                   <p>{t('philosophy.p2')}</p>
                   <p>{t('philosophy.p3')}</p>
@@ -108,21 +102,19 @@ export default function AboutContent() {
         </div>
       </section>
 
-      {/* Origin story — WHITE */}
-      <section className="section-padding bg-white dark:bg-black" id="mission">
+      {/* Origin story */}
+      <section className="section-padding bg-card" id="mission">
         <div className="container-main">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-16 items-center">
             <AnimateOnScroll direction="left">
               <div>
-                <p className="text-xs font-semibold tracking-[0.3em] uppercase text-zinc-400 mb-4">
-                  — {t('origin.eyebrow')}
-                </p>
+                <p className="label-tag mb-4">— {t('origin.eyebrow')}</p>
                 <h2 className="heading-lg mb-6">
                   {t('origin.heading1')}<br />
                   {t('origin.heading2')}<br />
-                  <span className="italic">{t('origin.headingItalic')}</span>
+                  <span className="text-brand">{t('origin.headingItalic')}</span>
                 </h2>
-                <div className="space-y-4 text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                <div className="space-y-4 text-muted leading-relaxed">
                   <p>{t('origin.p1')}</p>
                   <p>{t('origin.p2')}</p>
                   <p>{t('origin.p3')}</p>
@@ -143,15 +135,15 @@ export default function AboutContent() {
                     transition={{ delay: i * 0.08, duration: 0.45 }}
                   >
                     <div className="flex flex-col items-center">
-                      <div className="size-10 border-2 border-black dark:border-white flex items-center justify-center flex-shrink-0">
-                        <span className="text-xs font-bold">{m.year}</span>
+                      <div className="size-10 border-2 border-brand rounded-[10px] flex items-center justify-center flex-shrink-0 bg-accent-muted">
+                        <span className="text-xs font-bold text-brand">{m.year}</span>
                       </div>
                       {i < milestones.length - 1 && (
-                        <div className="w-px flex-1 bg-zinc-200 dark:bg-zinc-800 mt-2" />
+                        <div className="w-px flex-1 bg-line mt-2" />
                       )}
                     </div>
                     <div className="pt-2">
-                      <p className="text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                      <p className="text-sm leading-relaxed text-muted">
                         {m.event}
                       </p>
                     </div>
@@ -161,57 +153,55 @@ export default function AboutContent() {
             </AnimateOnScroll>
           </div>
         </div>
-        <LiquidWave fill="#000000" />
       </section>
 
-      {/* Values — BLACK */}
-      <section className="section-padding bg-black text-white relative overflow-hidden" aria-labelledby="values-heading">
+      {/* Values */}
+      <section className="section-padding text-white relative overflow-hidden" style={{ backgroundColor: '#0D1F0E' }} aria-labelledby="values-heading">
         <div className="container-main">
           <AnimateOnScroll direction="up" className="mb-12 text-center">
-            <p className="text-xs font-semibold tracking-[0.3em] uppercase text-zinc-500 mb-3">— {t('values.eyebrow')}</p>
-            <h2 id="values-heading" className="font-serif text-4xl md:text-5xl font-bold text-white">{t('values.heading')}</h2>
+            <p className="label-tag text-white/50 mb-3">— {t('values.eyebrow')}</p>
+            <h2 id="values-heading" className="font-display text-4xl md:text-5xl font-extrabold text-white">{t('values.heading')}</h2>
           </AnimateOnScroll>
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/10" staggerDelay={0.1}>
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-2 gap-5" staggerDelay={0.1}>
             {valueKeys.map((key, idx) => {
               const Icon = valueIcons[idx]
               return (
                 <motion.div
                   key={key}
                   variants={staggerItem}
-                  className="bg-black p-6 md:p-10"
-                  whileHover={{ backgroundColor: 'rgba(255,255,255,0.04)' }}
+                  className="bg-white/5 border border-white/10 rounded-card p-6 md:p-10"
+                  whileHover={{ backgroundColor: 'rgba(255,255,255,0.08)' }}
                   transition={{ duration: 0.2 }}
                 >
-                  <div className="p-4 bg-white/5 inline-flex mb-6">
-                    <Icon className="size-6 text-white" />
+                  <div className="p-4 bg-white/10 rounded-[10px] inline-flex mb-6">
+                    <Icon className="size-6 text-accent" />
                   </div>
-                  <h3 className="font-serif text-2xl font-bold mb-4 text-white">{t(`values.items.${key}.title`)}</h3>
-                  <p className="text-zinc-400 leading-relaxed">{t(`values.items.${key}.description`)}</p>
+                  <h3 className="font-display text-2xl font-bold mb-4 text-white">{t(`values.items.${key}.title`)}</h3>
+                  <p className="text-white/60 leading-relaxed">{t(`values.items.${key}.description`)}</p>
                 </motion.div>
               )
             })}
           </StaggerContainer>
         </div>
-        <LiquidWave fill="#ffffff" />
       </section>
 
-      {/* Team — WHITE */}
-      <section className="section-padding bg-white dark:bg-black" aria-labelledby="team-heading">
+      {/* Team */}
+      <section className="section-padding bg-surface" aria-labelledby="team-heading">
         <div className="container-main">
           <AnimateOnScroll direction="up" className="mb-12">
-            <p className="text-xs font-semibold tracking-[0.3em] uppercase text-zinc-400 mb-3">— {t('team.eyebrow')}</p>
+            <p className="label-tag mb-3">— {t('team.eyebrow')}</p>
             <h2 id="team-heading" className="heading-lg">{t('team.heading')}</h2>
           </AnimateOnScroll>
-          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-px bg-zinc-200 dark:bg-zinc-800" staggerDelay={0.12}>
+          <StaggerContainer className="grid grid-cols-1 md:grid-cols-3 gap-5" staggerDelay={0.12}>
             {team.map((member) => (
               <motion.div
                 key={member.name}
                 variants={staggerItem}
-                className="bg-white dark:bg-black p-8 group"
+                className="card-base p-8 group"
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 350, damping: 25 }}
               >
-                <div className="relative aspect-square overflow-hidden mb-6 bg-zinc-100 dark:bg-zinc-900">
+                <div className="relative aspect-square overflow-hidden rounded-img mb-6 bg-card-alt">
                   <Image
                     src={member.image}
                     alt={member.name}
@@ -220,31 +210,30 @@ export default function AboutContent() {
                     sizes="(max-width: 768px) 100vw, 33vw"
                   />
                 </div>
-                <h3 className="font-serif text-xl font-bold">{member.name}</h3>
-                <p className="text-sm text-zinc-400 uppercase tracking-wider mt-1 mb-4">{member.role}</p>
-                <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">{member.bio}</p>
+                <h3 className="font-display text-xl font-bold text-ink">{member.name}</h3>
+                <p className="label-tag mt-1 mb-4">{member.role}</p>
+                <p className="text-sm text-muted leading-relaxed">{member.bio}</p>
               </motion.div>
             ))}
           </StaggerContainer>
         </div>
-        <LiquidWave fill="#000000" />
       </section>
 
-      {/* CTA — BLACK */}
-      <section className="py-20 bg-black text-white text-center relative overflow-hidden">
+      {/* CTA */}
+      <section className="py-20 text-white text-center relative overflow-hidden" style={{ backgroundColor: '#0D1F0E' }}>
         <AnimateOnScroll direction="up">
           <div className="container-main">
-            <h2 className="font-serif text-4xl font-bold mb-4 text-white">
+            <h2 className="font-display text-4xl font-extrabold mb-4 text-white">
               {t('cta.heading')}<br />
-              <span className="italic text-white/70">{t('cta.headingItalic')}</span>
+              <span className="text-accent">{t('cta.headingItalic')}</span>
             </h2>
-            <p className="text-zinc-400 mb-8 max-w-md mx-auto">
+            <p className="text-white/60 mb-8 max-w-md mx-auto">
               {t('cta.description')}
             </p>
             <motion.div whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.97 }} className="inline-block">
               <Link
                 href="/products"
-                className="inline-flex items-center gap-3 bg-white text-black px-8 py-4 font-semibold text-sm tracking-wider uppercase hover:bg-zinc-100 transition-colors group"
+                className="inline-flex items-center gap-3 bg-accent text-ink px-8 py-4 font-semibold text-sm rounded-[10px] hover:opacity-90 transition-opacity group"
               >
                 {t('cta.cta')}
                 <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform rtl:rotate-180" />

@@ -7,69 +7,32 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react'
 import { useTranslations } from 'next-intl'
 import { cn } from '@/lib/utils'
-import LiquidWave from './LiquidWave'
 
 const slideImages = [
-  {
-    id: 1,
-    dark: true,
-    image: '/images/slide1hassan jpg.jpg',
-    overlayOpacity: 'bg-black/65',
-    ctaHref: '/products',
-    ctaSecondaryHref: '/about',
-  },
-  {
-    id: 2,
-    dark: false,
-    image: '/images/slide2hassanjpg.jpg',
-    overlayOpacity: 'bg-white/70',
-    ctaHref: '/categories/tropical',
-    ctaSecondaryHref: '/products',
-  },
-  {
-    id: 3,
-    dark: true,
-    image: '/images/slide3hassan.jpg',
-    overlayOpacity: 'bg-black/70',
-    ctaHref: '/categories/cold-pressed',
-    ctaSecondaryHref: '/about',
-  },
+  { id: 1, dark: true,  image: '/images/slide1hassan jpg.jpg', overlayOpacity: 'bg-black/60', ctaHref: '/products',              ctaSecondaryHref: '/about' },
+  { id: 2, dark: false, image: '/images/slide2hassanjpg.jpg',  overlayOpacity: 'bg-white/65', ctaHref: '/categories/tropical',   ctaSecondaryHref: '/products' },
+  { id: 3, dark: true,  image: '/images/slide3hassan.jpg',     overlayOpacity: 'bg-black/65', ctaHref: '/categories/cold-pressed', ctaSecondaryHref: '/about' },
 ]
 
-// Full-width slide: new slide enters from off-screen, old exits off-screen simultaneously
 const slideVariants = {
-  enter: (dir: number) => ({ x: dir > 0 ? '100%' : '-100%' }),
-  center: {
-    x: 0,
-    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
-  },
-  exit: (dir: number) => ({
-    x: dir > 0 ? '-100%' : '100%',
-    transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] },
-  }),
+  enter:  (dir: number) => ({ x: dir > 0 ? '100%' : '-100%' }),
+  center: { x: 0,      transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] } },
+  exit:   (dir: number) => ({ x: dir > 0 ? '-100%' : '100%', transition: { duration: 0.85, ease: [0.22, 1, 0.36, 1] } }),
 }
 
 const textVariants = {
-  hidden: { opacity: 0, y: 24 },
-  visible: (delay: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] },
-  }),
+  hidden:  { opacity: 0, y: 24 },
+  visible: (delay: number) => ({ opacity: 1, y: 0, transition: { duration: 0.6, delay, ease: [0.25, 0.46, 0.45, 0.94] } }),
 }
 
 export default function HeroSlider() {
   const t = useTranslations('hero')
-  const [current, setCurrent] = useState(0)
+  const [current,   setCurrent]   = useState(0)
   const [direction, setDirection] = useState(1)
-  const [paused, setPaused] = useState(false)
+  const [paused,    setPaused]    = useState(false)
 
-  const goTo = useCallback((index: number, dir = 1) => {
-    setDirection(dir)
-    setCurrent(index)
-  }, [])
-
-  const next = useCallback(() => goTo((current + 1) % slideImages.length, 1), [current, goTo])
+  const goTo = useCallback((index: number, dir = 1) => { setDirection(dir); setCurrent(index) }, [])
+  const next = useCallback(() => goTo((current + 1) % slideImages.length,                         1),  [current, goTo])
   const prev = useCallback(() => goTo((current - 1 + slideImages.length) % slideImages.length, -1), [current, goTo])
 
   useEffect(() => {
@@ -79,17 +42,10 @@ export default function HeroSlider() {
   }, [next, paused])
 
   const slideData = slideImages[current]
-  const slideT = t.raw('slides') as Array<{
-    eyebrow: string
-    headline: string
-    subheadline: string
-    cta: string
-    ctaSecondary: string
-  }>
-  const slide = slideT[current]
-
-  const textColor = slideData.dark ? 'text-white' : 'text-black'
-  const mutedColor = slideData.dark ? 'text-white/60' : 'text-black/60'
+  const slideT    = t.raw('slides') as Array<{ eyebrow: string; headline: string; subheadline: string; cta: string; ctaSecondary: string }>
+  const slide     = slideT[current]
+  const textColor = slideData.dark ? 'text-white' : 'text-ink'
+  const mutedColor = slideData.dark ? 'text-white/65' : 'text-ink/60'
 
   return (
     <section
@@ -98,7 +54,6 @@ export default function HeroSlider() {
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
     >
-      {/* Image + text slide together as one unit */}
       <AnimatePresence mode="sync" custom={direction}>
         <motion.div
           key={`slide-${slideData.id}`}
@@ -109,87 +64,56 @@ export default function HeroSlider() {
           animate="center"
           exit="exit"
         >
-          <Image
-            src={slideData.image}
-            alt=""
-            fill
-            className="object-cover"
-            priority={slideData.id === 1}
-            sizes="100vw"
-          />
+          <Image src={slideData.image} alt="" fill className="object-cover" priority={slideData.id === 1} sizes="100vw" />
           <div className={cn('absolute inset-0', slideData.overlayOpacity)} aria-hidden="true" />
 
-          {/* Content rides inside the sliding panel */}
           <div className="absolute inset-0 flex items-center">
             <div className="container-main w-full py-10 sm:py-24 lg:py-36">
 
-              <motion.div
-                custom={0}
-                variants={textVariants}
-                initial="hidden"
-                animate="visible"
-                className={cn('flex flex-col mb-4 md:mb-8', textColor)}
-              >
-                <span className="font-serif text-[1.5rem] sm:text-5xl md:text-6xl font-black tracking-[0.18em] uppercase leading-none">
-                  HASSAN
-                </span>
-                <span className="hidden sm:block text-sm md:text-base tracking-[0.45em] uppercase font-medium -mt-1 ms-0.5">
-                  Fresh Juice
-                </span>
-                <span className={cn('hidden sm:block text-base md:text-lg mt-1 ms-0.5', mutedColor)}>
-                  أكيد أحلى
-                </span>
-              </motion.div>
-
               <motion.p
-                custom={0.1}
+                custom={0.05}
                 variants={textVariants}
                 initial="hidden"
                 animate="visible"
-                className={cn('text-xs font-semibold tracking-[0.35em] uppercase mb-3 md:mb-6', mutedColor)}
+                className={cn('label-tag mb-5 md:mb-8', slideData.dark ? 'text-accent' : 'text-brand')}
               >
                 — {slide.eyebrow}
               </motion.p>
 
               <motion.h1
-                custom={0.2}
+                custom={0.15}
                 variants={textVariants}
                 initial="hidden"
                 animate="visible"
-                className={cn(
-                  'font-serif text-[2rem] sm:text-5xl md:text-7xl lg:text-8xl font-bold leading-[0.92] mb-4 md:mb-8',
-                  textColor
-                )}
+                className={cn('heading-xl mb-5 md:mb-8 max-w-3xl', textColor)}
               >
-                {slide.headline.split('\n').map((line, i) => (
-                  <span key={i} className="block">{line}</span>
-                ))}
+                {slide.headline.split('\n').map((line, i) => <span key={i} className="block">{line}</span>)}
               </motion.h1>
 
               <motion.p
-                custom={0.3}
+                custom={0.28}
                 variants={textVariants}
                 initial="hidden"
                 animate="visible"
-                className={cn('text-sm md:text-base lg:text-lg max-w-md leading-relaxed mb-6 md:mb-10', mutedColor)}
+                className={cn('text-sm md:text-base lg:text-lg max-w-md leading-relaxed mb-8 md:mb-10', mutedColor)}
               >
                 {slide.subheadline}
               </motion.p>
 
               <motion.div
-                custom={0.4}
+                custom={0.38}
                 variants={textVariants}
                 initial="hidden"
                 animate="visible"
-                className="flex flex-col sm:flex-row gap-3 sm:gap-4"
+                className="flex flex-col sm:flex-row gap-3"
               >
                 <Link
                   href={slideData.ctaHref}
                   className={cn(
-                    'flex sm:inline-flex items-center justify-center gap-3 px-8 py-4 font-semibold text-sm tracking-widest uppercase transition-all duration-300 group min-h-[52px]',
+                    'flex sm:inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-semibold rounded-[10px] transition-all duration-300 group min-h-[52px]',
                     slideData.dark
-                      ? 'bg-white text-black hover:bg-zinc-100'
-                      : 'bg-black text-white hover:bg-zinc-900'
+                      ? 'bg-accent text-ink hover:bg-accent/90'
+                      : 'bg-brand text-white hover:bg-brand/90'
                   )}
                 >
                   {slide.cta}
@@ -198,23 +122,22 @@ export default function HeroSlider() {
                 <Link
                   href={slideData.ctaSecondaryHref}
                   className={cn(
-                    'flex sm:inline-flex items-center justify-center gap-3 px-8 py-4 font-semibold text-sm tracking-widest uppercase border transition-all duration-300 min-h-[52px]',
+                    'flex sm:inline-flex items-center justify-center gap-3 px-8 py-4 text-sm font-semibold rounded-[10px] border transition-all duration-300 min-h-[52px]',
                     slideData.dark
                       ? 'border-white/40 text-white hover:border-white hover:bg-white/10'
-                      : 'border-black/40 text-black hover:border-black hover:bg-black/10'
+                      : 'border-ink/30 text-ink hover:border-ink hover:bg-ink/8'
                   )}
                 >
                   {slide.ctaSecondary}
                 </Link>
               </motion.div>
-
             </div>
           </div>
         </motion.div>
       </AnimatePresence>
 
-      {/* Dot navigation — fixed, not part of the slide */}
-      <div className="absolute bottom-20 left-1/2 -translate-x-1/2 flex items-center gap-2.5 z-20">
+      {/* Pill indicators */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-2 z-20">
         {slideImages.map((s, i) => (
           <button
             key={s.id}
@@ -222,46 +145,37 @@ export default function HeroSlider() {
             aria-label={`${t('slide')} ${i + 1}`}
             aria-current={i === current ? 'true' : undefined}
             className={cn(
-              'rounded-full transition-all duration-500',
+              'rounded-pill transition-all duration-500',
               i === current
-                ? cn('w-3 h-3', slideData.dark ? 'bg-white' : 'bg-black')
-                : cn('w-2 h-2', slideData.dark ? 'bg-white/40 hover:bg-white/70' : 'bg-black/35 hover:bg-black/60')
+                ? 'w-8 h-2.5 bg-accent'
+                : cn('w-2.5 h-2.5', slideData.dark ? 'bg-white/35 hover:bg-white/60' : 'bg-ink/25 hover:bg-ink/50')
             )}
           />
         ))}
       </div>
 
-      {/* Arrows — fixed, not part of the slide */}
-      <motion.button
-        onClick={prev}
-        aria-label={t('prevSlide')}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className={cn(
-          'absolute start-4 md:start-8 top-1/2 -translate-y-1/2 p-3.5 border backdrop-blur-sm transition-all duration-200 z-20',
-          slideData.dark
-            ? 'border-white/25 text-white hover:border-white hover:bg-white/15'
-            : 'border-black/25 text-black hover:border-black hover:bg-black/10'
-        )}
-      >
-        <ChevronLeft className="size-5 rtl:rotate-180" />
-      </motion.button>
-      <motion.button
-        onClick={next}
-        aria-label={t('nextSlide')}
-        whileHover={{ scale: 1.05 }}
-        whileTap={{ scale: 0.95 }}
-        className={cn(
-          'absolute end-4 md:end-8 top-1/2 -translate-y-1/2 p-3.5 border backdrop-blur-sm transition-all duration-200 z-20',
-          slideData.dark
-            ? 'border-white/25 text-white hover:border-white hover:bg-white/15'
-            : 'border-black/25 text-black hover:border-black hover:bg-black/10'
-        )}
-      >
-        <ChevronRight className="size-5 rtl:rotate-180" />
-      </motion.button>
-
-      <LiquidWave fill="#ffffff" />
+      {/* Arrow buttons */}
+      {(['prev', 'next'] as const).map((dir) => (
+        <motion.button
+          key={dir}
+          onClick={dir === 'prev' ? prev : next}
+          aria-label={t(dir === 'prev' ? 'prevSlide' : 'nextSlide')}
+          whileHover={{ scale: 1.05 }}
+          whileTap={{ scale: 0.95 }}
+          className={cn(
+            'absolute top-1/2 -translate-y-1/2 p-3 rounded-lg border backdrop-blur-sm transition-all duration-200 z-20',
+            dir === 'prev' ? 'start-4 md:start-8' : 'end-4 md:end-8',
+            slideData.dark
+              ? 'border-white/25 text-white hover:border-white hover:bg-white/15'
+              : 'border-ink/25 text-ink hover:border-ink hover:bg-ink/10'
+          )}
+        >
+          {dir === 'prev'
+            ? <ChevronLeft className="size-5 rtl:rotate-180" />
+            : <ChevronRight className="size-5 rtl:rotate-180" />
+          }
+        </motion.button>
+      ))}
     </section>
   )
 }

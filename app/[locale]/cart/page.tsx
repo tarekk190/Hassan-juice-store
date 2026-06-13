@@ -4,36 +4,46 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { Minus, Plus, Trash2, ShoppingBag, ArrowRight, Tag } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { useCart } from '@/lib/cart-context'
 import { formatPrice } from '@/lib/utils'
 
+type SizeKey = 'small' | 'medium' | 'large' | 'shot' | 'cup' | 'bottle'
+const knownSizes = new Set<string>(['small', 'medium', 'large', 'shot', 'cup', 'bottle'])
+
 export default function CartPage() {
   const { state, removeItem, updateQuantity, applyPromo, removePromo, getSubtotal, getDiscount } = useCart()
+  const tSizes = useTranslations('sizes')
   const [promoInput, setPromoInput] = useState('')
   const [promoError, setPromoError] = useState('')
 
+  const translateSize = (label: string) => {
+    const key = label.toLowerCase()
+    return knownSizes.has(key) ? tSizes(key as SizeKey) : label
+  }
+
   const subtotal = getSubtotal()
   const discount = getDiscount()
-  const shipping = subtotal > 50 ? 0 : 5.99
-  const tax = (subtotal - discount) * 0.1
-  const total = subtotal - discount + tax + shipping
+  const shipping  = subtotal > 50 ? 0 : 5.99
+  const tax       = (subtotal - discount) * 0.1
+  const total     = subtotal - discount + tax + shipping
 
   const handleApplyPromo = () => {
     setPromoError('')
     if (!promoInput.trim()) return
-    const success = applyPromo(promoInput.trim())
-    if (!success) setPromoError('Invalid or expired promo code.')
+    const ok = applyPromo(promoInput.trim())
+    if (!ok) setPromoError('Invalid or expired promo code.')
     else setPromoInput('')
   }
 
   if (state.items.length === 0) {
     return (
       <div className="container-main py-24 text-center">
-        <ShoppingBag className="size-16 mx-auto mb-6 text-zinc-200 dark:text-zinc-800" />
-        <h1 className="heading-md mb-4">Your cart is empty</h1>
-        <p className="text-zinc-500 dark:text-zinc-400 mb-8">
-          Looks like you haven&apos;t added anything yet.
-        </p>
+        <div className="size-20 bg-accent-muted rounded-pill flex items-center justify-center mx-auto mb-6">
+          <ShoppingBag className="size-8 text-brand" />
+        </div>
+        <h1 className="heading-md text-ink mb-4">Your cart is empty</h1>
+        <p className="text-muted mb-8">Looks like you haven&apos;t added anything yet.</p>
         <Link href="/products" className="btn-primary">
           Browse Products
           <ArrowRight className="size-4 rtl:rotate-180" />
@@ -44,19 +54,20 @@ export default function CartPage() {
 
   return (
     <div className="container-main py-8 md:py-12 pb-36 lg:pb-12">
-      <h1 className="heading-lg mb-6 md:mb-10">Shopping Cart</h1>
+      <p className="label-tag mb-2">— Your selection</p>
+      <h1 className="heading-lg text-ink mb-8 md:mb-10">Shopping Cart</h1>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-12">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 lg:gap-10">
         {/* Cart items */}
-        <div className="lg:col-span-2 space-y-0 border border-zinc-200 dark:border-zinc-800">
+        <div className="lg:col-span-2 card-base overflow-hidden">
           {state.items.map((item) => (
             <div
               key={`${item.product.id}-${item.selectedSize.id}`}
-              className="flex gap-3 sm:gap-4 p-4 sm:p-5 border-b border-zinc-200 dark:border-zinc-800 last:border-b-0"
+              className="flex gap-3 sm:gap-4 p-4 sm:p-5 border-b border-line last:border-b-0"
             >
               <Link
                 href={`/products/${item.product.slug}`}
-                className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 overflow-hidden bg-zinc-100 dark:bg-zinc-900"
+                className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 overflow-hidden bg-card-alt rounded-img"
                 aria-label={item.product.name}
               >
                 <Image
@@ -73,17 +84,17 @@ export default function CartPage() {
                   <div>
                     <Link
                       href={`/products/${item.product.slug}`}
-                      className="font-semibold hover:underline underline-offset-2 block"
+                      className="font-semibold text-ink hover:text-brand transition-colors block"
                     >
                       {item.product.name}
                     </Link>
-                    <p className="text-sm text-zinc-400 mt-0.5">
-                      {item.selectedSize.label} — {item.selectedSize.volume}
+                    <p className="text-sm text-muted mt-0.5">
+                      {translateSize(item.selectedSize.label)} — {item.selectedSize.volume}
                     </p>
                   </div>
                   <button
                     onClick={() => removeItem(item.product.id, item.selectedSize.id)}
-                    className="p-1 text-zinc-400 hover:text-black dark:hover:text-white transition-colors flex-shrink-0"
+                    className="p-1.5 text-subtle hover:text-red-500 transition-colors flex-shrink-0 rounded-lg"
                     aria-label={`Remove ${item.product.name}`}
                   >
                     <Trash2 className="size-4" />
@@ -91,27 +102,31 @@ export default function CartPage() {
                 </div>
 
                 <div className="flex items-center justify-between mt-3">
-                  <div className="flex items-center border border-zinc-200 dark:border-zinc-800">
+                  <div className="flex items-center border border-line rounded-[8px] overflow-hidden">
                     <button
                       onClick={() => updateQuantity(item.product.id, item.selectedSize.id, item.quantity - 1)}
-                      className="px-3 py-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
+                      className="px-3 py-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center text-subtle hover:text-ink hover:bg-card-alt transition-colors"
                       aria-label="Decrease quantity"
                     >
                       <Minus className="size-3.5" />
                     </button>
-                    <span className="px-2 text-sm font-semibold min-w-[2rem] text-center" aria-live="polite" aria-label={`Quantity: ${item.quantity}`}>
+                    <span
+                      className="px-2 text-sm font-semibold min-w-[2rem] text-center text-ink"
+                      aria-live="polite"
+                      aria-label={`Quantity: ${item.quantity}`}
+                    >
                       {item.quantity}
                     </span>
                     <button
                       onClick={() => updateQuantity(item.product.id, item.selectedSize.id, item.quantity + 1)}
-                      className="px-3 py-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
+                      className="px-3 py-2.5 min-w-[40px] min-h-[40px] flex items-center justify-center text-subtle hover:text-ink hover:bg-card-alt transition-colors"
                       aria-label="Increase quantity"
                     >
                       <Plus className="size-3.5" />
                     </button>
                   </div>
 
-                  <span className="font-bold">{formatPrice(item.selectedSize.price * item.quantity)}</span>
+                  <span className="font-bold text-ink">{formatPrice(item.selectedSize.price * item.quantity)}</span>
                 </div>
               </div>
             </div>
@@ -119,17 +134,17 @@ export default function CartPage() {
         </div>
 
         {/* Order summary */}
-        <div className="space-y-6">
-          <div className="border border-zinc-200 dark:border-zinc-800 p-6">
-            <h2 className="font-semibold text-lg mb-6">Order Summary</h2>
+        <div className="space-y-4">
+          <div className="card-base p-6">
+            <h2 className="font-display font-bold text-base text-ink mb-6">Order Summary</h2>
 
             <div className="space-y-3 mb-6">
               <div className="flex justify-between text-sm">
-                <span className="text-zinc-500">Subtotal</span>
-                <span>{formatPrice(subtotal)}</span>
+                <span className="text-muted">Subtotal</span>
+                <span className="text-ink">{formatPrice(subtotal)}</span>
               </div>
               {discount > 0 && (
-                <div className="flex justify-between text-sm text-green-600 dark:text-green-400">
+                <div className="flex justify-between text-sm text-emerald-600 dark:text-emerald-400">
                   <span className="flex items-center gap-1">
                     <Tag className="size-3.5" />
                     Discount ({state.promoCode})
@@ -138,32 +153,32 @@ export default function CartPage() {
                 </div>
               )}
               <div className="flex justify-between text-sm">
-                <span className="text-zinc-500">Shipping</span>
-                <span>{shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
+                <span className="text-muted">Shipping</span>
+                <span className="text-ink">{shipping === 0 ? 'Free' : formatPrice(shipping)}</span>
               </div>
               <div className="flex justify-between text-sm">
-                <span className="text-zinc-500">Tax (10%)</span>
-                <span>{formatPrice(tax)}</span>
+                <span className="text-muted">Tax (10%)</span>
+                <span className="text-ink">{formatPrice(tax)}</span>
               </div>
-              <div className="flex justify-between font-bold text-lg pt-3 border-t border-zinc-200 dark:border-zinc-800">
+              <div className="flex justify-between font-bold text-lg pt-3 border-t border-line text-ink">
                 <span>Total</span>
                 <span>{formatPrice(total)}</span>
               </div>
             </div>
 
             {shipping > 0 && (
-              <p className="text-xs text-zinc-400 mb-4">
+              <p className="text-xs text-muted mb-4">
                 Add {formatPrice(50 - subtotal)} more for free shipping.
               </p>
             )}
 
             {state.promoCode ? (
-              <div className="flex items-center justify-between p-3 bg-zinc-100 dark:bg-zinc-900 mb-4 text-sm">
-                <span className="flex items-center gap-2">
+              <div className="flex items-center justify-between p-3 bg-accent-muted rounded-[8px] mb-4 text-sm">
+                <span className="flex items-center gap-2 text-brand">
                   <Tag className="size-3.5" />
                   <strong>{state.promoCode}</strong> applied
                 </span>
-                <button onClick={removePromo} className="text-zinc-400 hover:text-black dark:hover:text-white text-xs">
+                <button onClick={removePromo} className="text-muted hover:text-ink text-xs transition-colors">
                   Remove
                 </button>
               </div>
@@ -181,13 +196,13 @@ export default function CartPage() {
                   />
                   <button
                     onClick={handleApplyPromo}
-                    className="px-4 py-2 bg-black dark:bg-white text-white dark:text-black text-sm font-semibold hover:bg-zinc-800 dark:hover:bg-zinc-100 transition-colors"
+                    className="btn-primary px-4 py-2 text-sm rounded-[8px]"
                   >
                     Apply
                   </button>
                 </div>
                 {promoError && <p className="text-xs text-red-500 mt-1">{promoError}</p>}
-                <p className="text-xs text-zinc-400 mt-1">Try: FRESH10, JUICE20, WELCOME15</p>
+                <p className="text-xs text-subtle mt-1">Try: FRESH10, JUICE20, WELCOME15</p>
               </div>
             )}
 
@@ -199,16 +214,16 @@ export default function CartPage() {
 
           <Link
             href="/products"
-            className="block text-center text-sm text-zinc-400 hover:text-black dark:hover:text-white transition-colors"
+            className="block text-center text-sm text-muted hover:text-brand transition-colors"
           >
             ← Continue Shopping
           </Link>
         </div>
       </div>
 
-      {/* Mobile sticky checkout bar */}
+      {/* Mobile sticky bar */}
       <div
-        className="fixed lg:hidden z-30 left-0 right-0 bg-white dark:bg-black border-t border-zinc-200 dark:border-zinc-800 px-4 flex items-center gap-4 shadow-[0_-4px_16px_0_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_16px_0_rgba(0,0,0,0.4)]"
+        className="fixed lg:hidden z-30 left-0 right-0 bg-card/95 backdrop-blur-sm border-t border-line px-4 flex items-center gap-4"
         style={{
           bottom: 'calc(3.5rem + env(safe-area-inset-bottom, 0px))',
           paddingTop: '0.75rem',
@@ -216,8 +231,8 @@ export default function CartPage() {
         }}
       >
         <div className="flex flex-col min-w-[80px]">
-          <span className="text-[9px] uppercase tracking-widest font-semibold text-zinc-400">Total</span>
-          <span className="font-serif text-xl font-bold text-black dark:text-white">{formatPrice(total)}</span>
+          <span className="text-[9px] uppercase tracking-widest font-semibold text-subtle">Total</span>
+          <span className="font-display text-xl font-bold text-ink">{formatPrice(total)}</span>
         </div>
         <Link href="/checkout" className="btn-primary flex-1 justify-center">
           Checkout

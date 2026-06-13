@@ -46,11 +46,11 @@ export default function ContactPage() {
   return (
     <div>
       {/* Hero */}
-      <div className="py-16 bg-zinc-950 text-white">
+      <div className="py-16 text-white" style={{ backgroundColor: '#0D1F0E' }}>
         <div className="container-main">
-          <p className="text-xs font-semibold tracking-[0.3em] uppercase text-zinc-500 mb-3">— {t('hero.eyebrow')}</p>
-          <h1 className="heading-lg">{t('hero.heading')}</h1>
-          <p className="text-zinc-400 mt-4 max-w-lg">{t('hero.description')}</p>
+          <p className="label-tag text-white/50 mb-3">— {t('hero.eyebrow')}</p>
+          <h1 className="heading-lg text-white">{t('hero.heading')}</h1>
+          <p className="text-white/60 mt-4 max-w-lg">{t('hero.description')}</p>
         </div>
       </div>
 
@@ -63,24 +63,22 @@ export default function ContactPage() {
               <div className="space-y-6">
                 {contactInfo.map(({ icon: Icon, label, value, href }) => (
                   <div key={label} className="flex gap-4">
-                    <div className="size-10 border border-zinc-200 dark:border-zinc-800 flex items-center justify-center flex-shrink-0">
-                      <Icon className="size-4 text-zinc-500" />
+                    <div className="size-10 bg-accent-muted border border-line rounded-[10px] flex items-center justify-center flex-shrink-0">
+                      <Icon className="size-4 text-brand" />
                     </div>
                     <div>
-                      <div className="text-xs font-semibold uppercase tracking-wider text-zinc-400 mb-0.5">
-                        {label}
-                      </div>
+                      <div className="label-tag mb-0.5">{label}</div>
                       {href ? (
                         <a
                           href={href}
                           target={href.startsWith('http') ? '_blank' : undefined}
                           rel={href.startsWith('http') ? 'noopener noreferrer' : undefined}
-                          className="text-sm hover:underline underline-offset-2 transition-colors"
+                          className="text-sm text-ink hover:text-brand transition-colors"
                         >
                           {value}
                         </a>
                       ) : (
-                        <p className="text-sm">{value}</p>
+                        <p className="text-sm text-ink">{value}</p>
                       )}
                     </div>
                   </div>
@@ -89,15 +87,15 @@ export default function ContactPage() {
             </div>
 
             {/* Map embed placeholder */}
-            <div className="aspect-video bg-zinc-100 dark:bg-zinc-900 flex items-center justify-center border border-zinc-200 dark:border-zinc-800">
-              <div className="text-center text-zinc-400">
+            <div className="aspect-video bg-card-alt rounded-card flex items-center justify-center border border-line">
+              <div className="text-center text-muted">
                 <MapPin className="size-8 mx-auto mb-2 opacity-40" />
                 <p className="text-sm">{t('map.placeholder')}</p>
                 <a
                   href="https://maps.google.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-xs underline mt-1 block hover:text-black dark:hover:text-white"
+                  className="text-xs text-brand underline underline-offset-2 mt-1 block hover:text-accent"
                 >
                   {t('map.viewOnMaps')}
                 </a>
@@ -109,11 +107,11 @@ export default function ContactPage() {
           <div className="lg:col-span-3">
             {status === 'success' ? (
               <div className="flex flex-col items-center justify-center py-16 text-center">
-                <div className="size-16 bg-black dark:bg-white rounded-full flex items-center justify-center mb-6">
-                  <Check className="size-8 text-white dark:text-black" />
+                <div className="size-16 bg-accent rounded-pill flex items-center justify-center mb-6">
+                  <Check className="size-8 text-ink" />
                 </div>
-                <h3 className="font-serif text-2xl font-bold mb-3">{t('success.heading')}</h3>
-                <p className="text-zinc-500 dark:text-zinc-400">{t('success.description')}</p>
+                <h3 className="font-display text-2xl font-bold text-ink mb-3">{t('success.heading')}</h3>
+                <p className="text-muted">{t('success.description')}</p>
               </div>
             ) : (
               <form onSubmit={handleSubmit} noValidate className="space-y-5">
@@ -144,7 +142,7 @@ export default function ContactPage() {
                   placeholder={t('form.subjectPlaceholder')}
                 />
                 <div className="flex flex-col gap-1.5">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-zinc-700 dark:text-zinc-300">
+                  <label className="field-label">
                     {t('form.message')} <span className="text-red-500">*</span>
                   </label>
                   <textarea

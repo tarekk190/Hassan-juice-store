@@ -44,21 +44,22 @@ export default function TodayBanner() {
           className="overflow-hidden"
         >
           <div
-            className="bg-black text-white px-4 py-2.5 flex items-center gap-3"
+            className="text-white px-4 py-2.5 flex items-center gap-3"
+            style={{ backgroundColor: '#0D1F0E' }}
             role="status"
             aria-live="polite"
           >
-            <Clock className="size-4 flex-shrink-0 text-white/60" />
+            <Clock className="size-4 flex-shrink-0 text-accent" />
             <p className="text-sm flex-1 min-w-0 truncate">
               <span className="font-semibold">{first.productName}</span>
               {schedules.length > 1 && (
                 <span className="text-white/60"> +{schedules.length - 1} more</span>
               )}
-              {' '}ready today at <span className="font-semibold">{fmtTime(first.time)}</span>
+              {' '}ready today at <span className="font-semibold text-accent">{fmtTime(first.time)}</span>
             </p>
             <Link
               href="/schedules"
-              className="text-xs text-white/60 hover:text-white flex items-center gap-1 transition-colors flex-shrink-0"
+              className="text-xs text-white/60 hover:text-accent flex items-center gap-1 transition-colors flex-shrink-0"
             >
               View <ArrowRight className="size-3" />
             </Link>

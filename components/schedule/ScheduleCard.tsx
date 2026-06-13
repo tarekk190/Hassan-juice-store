@@ -24,7 +24,7 @@ function getNextLabel(schedule: Schedule): string {
 
     const dayName = DAY_MAP[candidate.getDay()]
     if (!schedule.days.includes(dayName)) continue
-    if (offset === 0 && candidate <= now) continue   // today's time already passed
+    if (offset === 0 && candidate <= now) continue
 
     if (offset === 0) return `Today at ${fmtTime(schedule.time)}`
     if (offset === 1) return `Tomorrow at ${fmtTime(schedule.time)}`
@@ -60,15 +60,15 @@ export default function ScheduleCard({ schedule, onEdit }: Props) {
       exit={{ opacity: 0, x: -16, height: 0, marginBottom: 0, paddingTop: 0, paddingBottom: 0 }}
       transition={{ duration: 0.3 }}
       className={cn(
-        'border p-5 transition-colors',
-        isActive ? 'border-black dark:border-white' : 'border-zinc-200 dark:border-zinc-800 opacity-60'
+        'card-base p-5 transition-all',
+        !isActive && 'opacity-60'
       )}
     >
       <div className="flex gap-4">
         {/* Thumbnail */}
         <Link
           href={`/products/${schedule.productSlug}`}
-          className="relative size-16 flex-shrink-0 overflow-hidden bg-zinc-100 dark:bg-zinc-900"
+          className="relative size-16 flex-shrink-0 overflow-hidden bg-card-alt rounded-img"
           tabIndex={-1}
           aria-hidden="true"
         >
@@ -80,23 +80,23 @@ export default function ScheduleCard({ schedule, onEdit }: Props) {
           <div className="flex items-start justify-between gap-2 mb-1.5">
             <Link
               href={`/products/${schedule.productSlug}`}
-              className="font-semibold text-sm hover:underline underline-offset-2 leading-snug"
+              className="font-semibold text-sm text-ink hover:text-brand transition-colors leading-snug"
             >
               {schedule.productName}
             </Link>
             <span className={cn(
-              'text-[10px] font-semibold uppercase tracking-widest px-2 py-0.5 border flex-shrink-0',
-              isActive ? 'border-black dark:border-white' : 'border-zinc-300 dark:border-zinc-600 text-zinc-400'
+              'text-[10px] font-semibold px-2 py-0.5 border rounded-pill flex-shrink-0',
+              isActive ? 'border-brand text-brand bg-accent-muted' : 'border-line text-muted'
             )}>
               {schedule.status}
             </span>
           </div>
 
-          <p className="text-xs text-zinc-400 mb-2">
+          <p className="text-xs text-muted mb-2">
             {schedule.size.label} · {schedule.size.volume} · Qty {schedule.quantity} · {formatPrice(schedule.size.price * schedule.quantity)}/day
           </p>
 
-          <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-zinc-500 dark:text-zinc-400">
+          <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs text-muted">
             <span className="flex items-center gap-1">
               <Clock className="size-3 flex-shrink-0" />
               {fmtTime(schedule.time)}
@@ -118,10 +118,10 @@ export default function ScheduleCard({ schedule, onEdit }: Props) {
       {/* Next occurrence */}
       {isActive && (
         <div className={cn(
-          'mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium',
+          'mt-3 inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium rounded-pill',
           isToday
-            ? 'bg-black dark:bg-white text-white dark:text-black'
-            : 'bg-zinc-100 dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300'
+            ? 'bg-brand text-white dark:text-ink'
+            : 'bg-card-alt text-muted border border-line'
         )}>
           <Clock className="size-3" />
           Next: {nextLabel}
@@ -129,10 +129,10 @@ export default function ScheduleCard({ schedule, onEdit }: Props) {
       )}
 
       {/* Actions */}
-      <div className="flex items-center gap-2 mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-900">
+      <div className="flex items-center gap-2 mt-4 pt-4 border-t border-line">
         <button
           onClick={onEdit}
-          className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-black dark:hover:text-white px-3 py-1.5 border border-zinc-200 dark:border-zinc-800 hover:border-black dark:hover:border-white transition-colors"
+          className="flex items-center gap-1.5 text-xs text-muted hover:text-ink px-3 py-1.5 border border-line hover:border-brand rounded-[8px] transition-colors"
         >
           <Pencil className="size-3" /> Edit
         </button>
@@ -140,7 +140,7 @@ export default function ScheduleCard({ schedule, onEdit }: Props) {
         {isActive && (
           <button
             onClick={() => pauseSchedule(schedule.id)}
-            className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-black dark:hover:text-white px-3 py-1.5 border border-zinc-200 dark:border-zinc-800 hover:border-black dark:hover:border-white transition-colors"
+            className="flex items-center gap-1.5 text-xs text-muted hover:text-ink px-3 py-1.5 border border-line hover:border-brand rounded-[8px] transition-colors"
           >
             <Pause className="size-3" /> Pause
           </button>
@@ -149,7 +149,7 @@ export default function ScheduleCard({ schedule, onEdit }: Props) {
         {isPaused && (
           <button
             onClick={() => resumeSchedule(schedule.id)}
-            className="flex items-center gap-1.5 text-xs text-zinc-500 hover:text-black dark:hover:text-white px-3 py-1.5 border border-zinc-200 dark:border-zinc-800 hover:border-black dark:hover:border-white transition-colors"
+            className="flex items-center gap-1.5 text-xs text-muted hover:text-ink px-3 py-1.5 border border-line hover:border-brand rounded-[8px] transition-colors"
           >
             <Play className="size-3" /> Resume
           </button>
@@ -165,14 +165,14 @@ export default function ScheduleCard({ schedule, onEdit }: Props) {
                 exit={{ opacity: 0 }}
                 className="flex items-center gap-2 text-xs"
               >
-                <span className="text-zinc-500">Remove?</span>
+                <span className="text-muted">Remove?</span>
                 <button
                   onClick={() => removeSchedule(schedule.id)}
-                  className="font-semibold text-black dark:text-white hover:underline"
+                  className="font-semibold text-red-500 hover:underline"
                 >Yes</button>
                 <button
                   onClick={() => setConfirmRemove(false)}
-                  className="text-zinc-400 hover:text-black dark:hover:text-white"
+                  className="text-subtle hover:text-ink"
                 >No</button>
               </motion.div>
             ) : (
@@ -181,7 +181,7 @@ export default function ScheduleCard({ schedule, onEdit }: Props) {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 onClick={() => setConfirmRemove(true)}
-                className="flex items-center gap-1.5 text-xs text-zinc-400 hover:text-black dark:hover:text-white px-3 py-1.5 transition-colors"
+                className="flex items-center gap-1.5 text-xs text-subtle hover:text-red-500 px-3 py-1.5 transition-colors"
               >
                 <Trash2 className="size-3" /> Remove
               </motion.button>

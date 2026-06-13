@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { products } from '@/data/products'
+import { fetchProductRatings } from '@/lib/supabase/reviews'
 import ProductsClient from '@/components/products/ProductsClient'
 
 export async function generateMetadata({
@@ -21,22 +22,20 @@ type SearchParams = Promise<{ search?: string; category?: string }>
 
 export default async function ProductsPage({ searchParams }: { searchParams: SearchParams }) {
   const { search, category } = await searchParams
-  // We get translations via server component — but eyebrow/heading are in a client child
-  // Pass them as data props or use server-side rendering
+  const ratingsMap = await fetchProductRatings(products.map((p) => p.id))
   return (
     <div>
-      <div className="bg-zinc-50 dark:bg-zinc-950 py-12 border-b border-zinc-200 dark:border-zinc-800">
+      <div className="bg-card-alt py-12 border-b border-line">
         <div className="container-main">
-          <p className="text-xs font-semibold tracking-[0.3em] uppercase text-zinc-400 dark:text-zinc-600 mb-3">
-            — Our Range
-          </p>
-          <h1 className="heading-lg">All Products</h1>
+          <p className="label-tag mb-3">— Our Range</p>
+          <h1 className="heading-lg text-ink">All Products</h1>
         </div>
       </div>
       <ProductsClient
         products={products}
         initialSearch={search ?? ''}
         initialCategory={category ?? ''}
+        ratingsMap={ratingsMap}
       />
     </div>
   )

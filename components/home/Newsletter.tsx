@@ -8,7 +8,7 @@ import AnimateOnScroll from '@/components/ui/AnimateOnScroll'
 
 export default function Newsletter() {
   const t = useTranslations('newsletter')
-  const [email, setEmail] = useState('')
+  const [email,  setEmail]  = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -21,28 +21,29 @@ export default function Newsletter() {
 
   return (
     <section
-      className="py-24 bg-black text-white relative overflow-hidden"
+      className="py-24 text-white relative overflow-hidden"
+      style={{ backgroundColor: '#0D1F0E' }}
       aria-labelledby="newsletter-heading"
     >
-      {/* Decorative animated blob */}
+      {/* Decorative glow blob */}
       <motion.div
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-white/[0.02] -z-0 pointer-events-none"
-        animate={{ borderRadius: ['60% 40% 30% 70% / 60% 30% 70% 40%', '40% 60% 70% 30% / 40% 70% 30% 60%', '60% 40% 30% 70% / 60% 30% 70% 40%'] }}
-        transition={{ duration: 14, repeat: Infinity, ease: 'easeInOut' }}
+        className="absolute top-1/2 start-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-accent/5 -z-0 pointer-events-none rounded-full blur-3xl"
+        animate={{ scale: [1, 1.12, 1], opacity: [0.5, 0.8, 0.5] }}
+        transition={{ duration: 8, repeat: Infinity, ease: 'easeInOut' }}
         aria-hidden="true"
       />
 
       <div className="container-main relative z-10">
         <div className="max-w-2xl mx-auto text-center">
           <AnimateOnScroll direction="up">
-            <p className="text-xs font-semibold tracking-[0.3em] uppercase text-zinc-500 mb-4">
+            <p className="text-[11px] font-semibold tracking-[0.12em] uppercase text-accent mb-4">
               — {t('eyebrow')}
             </p>
-            <h2 id="newsletter-heading" className="font-serif text-4xl md:text-5xl font-bold mb-4">
+            <h2 id="newsletter-heading" className="heading-lg text-white mb-4">
               {t('heading')}<br />
-              <span className="italic font-serif text-white/70">{t('headingItalic')}</span>
+              <span className="text-white/60">{t('headingItalic')}</span>
             </h2>
-            <p className="text-zinc-400 text-base mb-8 leading-relaxed">
+            <p className="text-white/50 text-base mb-8 leading-relaxed">
               {t('description')}
             </p>
           </AnimateOnScroll>
@@ -54,19 +55,17 @@ export default function Newsletter() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="flex items-center justify-center gap-3 py-4"
               >
-                <div className="size-8 bg-white rounded-full flex items-center justify-center flex-shrink-0">
-                  <Check className="size-5 text-black" />
+                <div className="size-9 bg-accent rounded-pill flex items-center justify-center flex-shrink-0">
+                  <Check className="size-5 text-ink" />
                 </div>
                 <div className="text-start">
-                  <p className="font-semibold">{t('successTitle')}</p>
-                  <p className="text-sm text-zinc-400">{t('successText')}</p>
+                  <p className="font-semibold text-white">{t('successTitle')}</p>
+                  <p className="text-sm text-white/50">{t('successText')}</p>
                 </div>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3" noValidate>
-                <label htmlFor="newsletter-email" className="sr-only">
-                  {t('emailLabel')}
-                </label>
+                <label htmlFor="newsletter-email" className="sr-only">{t('emailLabel')}</label>
                 <input
                   id="newsletter-email"
                   type="email"
@@ -75,7 +74,7 @@ export default function Newsletter() {
                   placeholder={t('placeholder')}
                   required
                   disabled={status === 'loading'}
-                  className="flex-1 bg-transparent border border-zinc-700 px-5 py-3.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white transition-colors disabled:opacity-60"
+                  className="flex-1 bg-white/8 border border-white/15 rounded-[10px] px-5 py-3.5 text-sm text-white placeholder:text-white/35 focus:outline-none focus:border-accent/60 transition-colors disabled:opacity-60"
                   aria-label={t('emailLabel')}
                 />
                 <motion.button
@@ -83,10 +82,10 @@ export default function Newsletter() {
                   disabled={status === 'loading' || !email.trim()}
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.98 }}
-                  className="inline-flex items-center justify-center gap-2 bg-white text-black px-8 py-3.5 text-sm font-semibold tracking-wider uppercase transition-all duration-200 hover:bg-zinc-100 disabled:opacity-60 disabled:cursor-not-allowed group"
+                  className="inline-flex items-center justify-center gap-2 bg-accent text-ink px-8 py-3.5 text-sm font-semibold rounded-[10px] transition-all duration-200 hover:bg-accent/90 disabled:opacity-60 disabled:cursor-not-allowed group"
                 >
                   {status === 'loading' ? (
-                    <span className="size-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
+                    <span className="size-4 border-2 border-ink border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <>
                       {t('subscribe')}
@@ -99,7 +98,7 @@ export default function Newsletter() {
           </AnimateOnScroll>
 
           <motion.p
-            className="mt-4 text-xs text-zinc-600"
+            className="mt-4 text-xs text-white/30"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}

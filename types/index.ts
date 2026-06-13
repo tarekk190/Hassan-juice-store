@@ -59,6 +59,22 @@ export interface Review {
   helpful: number
 }
 
+/** Review row as stored in Supabase */
+export interface DbReview {
+  id: string
+  product_id: string
+  user_id: string
+  rating: number
+  comment: string | null
+  reviewer_name: string
+  created_at: string
+}
+
+export interface ProductRating {
+  avg: number
+  count: number
+}
+
 export interface CartItem {
   product: Product
   quantity: number

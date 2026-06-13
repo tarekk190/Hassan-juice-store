@@ -1,11 +1,26 @@
 import type { Metadata } from 'next'
-import { Inter, Playfair_Display, Cairo } from 'next/font/google'
+import { DM_Sans, Syne, Noto_Sans_Arabic } from 'next/font/google'
 import { headers } from 'next/headers'
 import './globals.css'
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' })
-const playfair = Playfair_Display({ subsets: ['latin'], variable: '--font-playfair', display: 'swap' })
-const cairo = Cairo({ subsets: ['arabic', 'latin'], variable: '--font-cairo', display: 'swap' })
+const dmSans = DM_Sans({
+  subsets: ['latin'],
+  variable: '--font-dm-sans',
+  display: 'swap',
+})
+
+const syne = Syne({
+  subsets: ['latin'],
+  variable: '--font-syne',
+  display: 'swap',
+})
+
+const notoArabic = Noto_Sans_Arabic({
+  subsets: ['arabic'],
+  variable: '--font-noto-arabic',
+  display: 'swap',
+  weight: ['400', '500', '600', '700', '800'],
+})
 
 export const metadata: Metadata = {
   title: { default: 'Hassan Fresh Juice', template: '%s | Hassan Fresh Juice' },
@@ -21,7 +36,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       lang={locale}
       dir={dir}
       suppressHydrationWarning
-      className={`${inter.variable} ${playfair.variable} ${cairo.variable}`}
+      className={`${dmSans.variable} ${syne.variable} ${notoArabic.variable}`}
     >
       <body className="min-h-screen flex flex-col antialiased">
         {children}

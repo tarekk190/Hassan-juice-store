@@ -17,10 +17,10 @@ export default function SchedulesContent() {
   const { schedules, hydrated } = useSchedule()
   const [editingSchedule, setEditingSchedule] = useState<Schedule | null>(null)
 
-  const activeSchedules  = schedules.filter(s => s.status === 'active')
-  const pausedSchedules  = schedules.filter(s => s.status === 'paused')
-  const todayDay         = DAY_MAP[new Date().getDay()]
-  const todaySchedules   = activeSchedules.filter(s => s.days.includes(todayDay))
+  const activeSchedules   = schedules.filter(s => s.status === 'active')
+  const pausedSchedules   = schedules.filter(s => s.status === 'paused')
+  const todayDay          = DAY_MAP[new Date().getDay()]
+  const todaySchedules    = activeSchedules.filter(s => s.days.includes(todayDay))
   const upcomingSchedules = activeSchedules.filter(s => !s.days.includes(todayDay))
 
   const editProduct = editingSchedule ? getProductBySlug(editingSchedule.productSlug) : null
@@ -28,7 +28,7 @@ export default function SchedulesContent() {
   if (!hydrated) {
     return (
       <div className="min-h-screen flex items-center justify-center">
-        <span className="size-6 border-2 border-black dark:border-white border-t-transparent rounded-full animate-spin" />
+        <span className="size-6 border-2 border-brand border-t-transparent rounded-full animate-spin" />
       </div>
     )
   }
@@ -38,14 +38,14 @@ export default function SchedulesContent() {
   return (
     <>
       <div className="min-h-screen">
-        <div className="bg-black text-white py-16">
+        <div className="py-16 text-white" style={{ backgroundColor: '#0D1F0E' }}>
           <div className="container-main">
             <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6">
               <div>
-                <p className="text-xs font-semibold tracking-[0.3em] uppercase text-zinc-500 mb-3">— Account</p>
-                <h1 className="font-serif text-4xl md:text-5xl font-bold">My Schedules</h1>
+                <p className="label-tag text-white/50 mb-3">— Account</p>
+                <h1 className="font-display text-4xl md:text-5xl font-extrabold text-white">My Schedules</h1>
                 {!isEmpty && (
-                  <p className="text-zinc-400 mt-3 text-sm">
+                  <p className="text-white/60 mt-3 text-sm">
                     {activeSchedules.length} active
                     {pausedSchedules.length > 0 && ` · ${pausedSchedules.length} paused`}
                   </p>
@@ -53,7 +53,7 @@ export default function SchedulesContent() {
               </div>
               <Link
                 href="/products"
-                className="inline-flex items-center gap-2 border border-white/30 text-white px-5 py-3 text-sm font-semibold tracking-wider uppercase hover:bg-white hover:text-black transition-all duration-200 group self-start sm:self-auto flex-shrink-0"
+                className="inline-flex items-center gap-2 border border-white/30 text-white px-5 py-3 text-sm font-semibold rounded-[10px] hover:bg-white/10 transition-colors group self-start sm:self-auto flex-shrink-0"
               >
                 <Calendar className="size-4" />
                 Schedule a Product
@@ -71,9 +71,9 @@ export default function SchedulesContent() {
                 <section>
                   <AnimateOnScroll direction="up">
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="size-2 bg-black dark:bg-white rounded-full animate-pulse" />
-                      <h2 className="font-serif text-2xl font-bold">Today</h2>
-                      <span className="text-xs font-semibold tracking-wider uppercase text-zinc-400 bg-zinc-100 dark:bg-zinc-900 px-2.5 py-1">
+                      <div className="size-2 bg-accent rounded-full animate-pulse" />
+                      <h2 className="font-display text-2xl font-bold text-ink">Today</h2>
+                      <span className="text-xs font-semibold text-muted bg-card-alt border border-line rounded-pill px-2.5 py-1">
                         {todaySchedules.length} scheduled
                       </span>
                     </div>
@@ -92,8 +92,8 @@ export default function SchedulesContent() {
                 <section>
                   <AnimateOnScroll direction="up" delay={0.05}>
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="size-2 bg-zinc-400 rounded-full" />
-                      <h2 className="font-serif text-2xl font-bold">
+                      <div className="size-2 bg-line-strong rounded-full" />
+                      <h2 className="font-display text-2xl font-bold text-ink">
                         {todaySchedules.length > 0 ? 'Upcoming' : 'Active Schedules'}
                       </h2>
                     </div>
@@ -112,8 +112,8 @@ export default function SchedulesContent() {
                 <section>
                   <AnimateOnScroll direction="up" delay={0.1}>
                     <div className="flex items-center gap-3 mb-6">
-                      <div className="size-2 bg-zinc-300 dark:bg-zinc-600 rounded-full" />
-                      <h2 className="font-serif text-2xl font-bold text-zinc-400">Paused</h2>
+                      <div className="size-2 bg-line rounded-full" />
+                      <h2 className="font-display text-2xl font-bold text-muted">Paused</h2>
                     </div>
                     <AnimatePresence>
                       <div className="space-y-3">
@@ -127,8 +127,8 @@ export default function SchedulesContent() {
               )}
 
               <AnimateOnScroll direction="up" delay={0.1}>
-                <div className="border border-zinc-200 dark:border-zinc-800 p-8">
-                  <h3 className="font-serif text-xl font-bold mb-6">How it works</h3>
+                <div className="card-base p-8">
+                  <h3 className="font-display text-xl font-bold text-ink mb-6">How it works</h3>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                     {[
                       { step: '01', title: 'You schedule', body: "Pick a product, time, and days. We remember it so you don't have to." },
@@ -136,9 +136,9 @@ export default function SchedulesContent() {
                       { step: '03', title: 'You enjoy',    body: 'Pick up in-store or receive delivery — no re-ordering, ever.' },
                     ].map(({ step, title, body }) => (
                       <div key={step}>
-                        <div className="font-serif text-4xl font-bold text-zinc-200 dark:text-zinc-800 mb-2">{step}</div>
-                        <h4 className="font-semibold mb-1">{title}</h4>
-                        <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">{body}</p>
+                        <div className="font-display text-4xl font-bold text-line mb-2">{step}</div>
+                        <h4 className="font-semibold text-ink mb-1">{title}</h4>
+                        <p className="text-sm text-muted leading-relaxed">{body}</p>
                       </div>
                     ))}
                   </div>
@@ -168,17 +168,14 @@ function EmptyState() {
       animate={{ opacity: 1, y: 0 }}
       className="py-24 text-center max-w-md mx-auto"
     >
-      <div className="size-20 border-2 border-zinc-200 dark:border-zinc-800 flex items-center justify-center mx-auto mb-6">
-        <Clock className="size-8 text-zinc-300 dark:text-zinc-600" />
+      <div className="size-20 bg-accent-muted border border-line rounded-card flex items-center justify-center mx-auto mb-6">
+        <Clock className="size-8 text-brand" />
       </div>
-      <h2 className="font-serif text-3xl font-bold mb-3">No schedules yet</h2>
-      <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed mb-8">
+      <h2 className="font-display text-3xl font-bold text-ink mb-3">No schedules yet</h2>
+      <p className="text-muted text-sm leading-relaxed mb-8">
         Set up a daily recurring order for your favourite juice or smoothie — cold-pressed fresh and ready at the exact time you choose, every single day.
       </p>
-      <Link
-        href="/products"
-        className="inline-flex items-center gap-3 bg-black dark:bg-white text-white dark:text-black px-8 py-4 font-semibold text-sm tracking-wider uppercase hover:opacity-90 transition-opacity group"
-      >
+      <Link href="/products" className="inline-flex items-center gap-3 btn-primary">
         Browse Products
         <ArrowRight className="size-4 group-hover:translate-x-1 transition-transform rtl:rotate-180" />
       </Link>

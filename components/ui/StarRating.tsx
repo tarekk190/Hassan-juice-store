@@ -16,29 +16,25 @@ export default function StarRating({
   showValue = false,
   className,
 }: StarRatingProps) {
-  const sizes = { sm: 'size-3.5', md: 'size-4', lg: 'size-5' }
-  const textSizes = { sm: 'text-xs', md: 'text-sm', lg: 'text-base' }
+  const sizes     = { sm: 'size-3.5', md: 'size-4', lg: 'size-5' }
+  const textSizes = { sm: 'text-xs',  md: 'text-sm', lg: 'text-base' }
 
   return (
     <div className={cn('flex items-center gap-1', className)}>
       <div className="flex items-center gap-0.5">
         {Array.from({ length: max }).map((_, i) => {
-          const filled = i < Math.floor(rating)
+          const filled  = i < Math.floor(rating)
           const partial = !filled && i < rating
 
           return (
             <div key={i} className="relative">
-              <Star
-                className={cn(sizes[size], 'text-zinc-200 dark:text-zinc-700', 'fill-current')}
-              />
+              <Star className={cn(sizes[size], 'text-line fill-current')} />
               {(filled || partial) && (
                 <div
                   className="absolute inset-0 overflow-hidden"
                   style={{ width: filled ? '100%' : `${(rating % 1) * 100}%` }}
                 >
-                  <Star
-                    className={cn(sizes[size], 'text-black dark:text-white fill-current')}
-                  />
+                  <Star className={cn(sizes[size], 'text-accent fill-current')} />
                 </div>
               )}
             </div>
@@ -46,7 +42,7 @@ export default function StarRating({
         })}
       </div>
       {showValue && (
-        <span className={cn(textSizes[size], 'font-semibold text-black dark:text-white')}>
+        <span className={cn(textSizes[size], 'font-semibold text-ink')}>
           {rating.toFixed(1)}
         </span>
       )}

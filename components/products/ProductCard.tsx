@@ -7,7 +7,8 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { Eye } from 'lucide-react'
 import { useRouter } from '@/i18n/navigation'
 import { useCart } from '@/lib/cart-context'
-import type { Product } from '@/types'
+import { useAuth } from '@/lib/auth-context'
+import type { Product, ProductRating } from '@/types'
 import { formatPrice, cn } from '@/lib/utils'
 import Badge from '@/components/ui/Badge'
 import StarRating from '@/components/ui/StarRating'
@@ -15,29 +16,29 @@ import StarRating from '@/components/ui/StarRating'
 interface ProductCardProps {
   product: Product
   viewMode?: 'grid' | 'list'
+  /** Pass the live DB rating. null = product has no reviews (hide element). undefined = not fetched (hide). */
+  liveRating?: ProductRating | null
 }
 
-export default function ProductCard({ product, viewMode = 'grid' }: ProductCardProps) {
+export default function ProductCard({ product, viewMode = 'grid', liveRating }: ProductCardProps) {
   const { setItemQuantity } = useCart()
-  const router = useRouter()
+  const { isLoggedIn }      = useAuth()
+  const router              = useRouter()
   const [isImageLoaded, setIsImageLoaded] = useState(false)
-  const [qty, setQty] = useState(0)
+  const [qty, setQty]       = useState(0)
 
-  const defaultSize = product.sizes[1] ?? product.sizes[0]
-  const discount = product.originalPrice
+  const defaultSize  = product.sizes[1] ?? product.sizes[0]
+  const discount     = product.originalPrice
     ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
     : null
-  const totalPrice = formatPrice(qty * defaultSize.price)
+  const totalPrice   = formatPrice(qty * defaultSize.price)
 
   const dec = () => setQty((q) => Math.max(0, q - 1))
   const inc = () => setQty((q) => q + 1)
 
-  // First tap (qty=0): reveal counter at qty=1. Second tap (qty>0): go to checkout.
   const handleOrderNow = () => {
-    if (qty === 0) {
-      setQty(1)
-      return
-    }
+    if (!isLoggedIn) { router.push('/auth/login?redirect=/checkout'); return }
+    if (qty === 0)    { setQty(1); return }
     setItemQuantity(product, defaultSize, qty)
     router.push('/checkout')
   }
@@ -45,10 +46,10 @@ export default function ProductCard({ product, viewMode = 'grid' }: ProductCardP
   /* ── LIST MODE ──────────────────────────────────────────────── */
   if (viewMode === 'list') {
     return (
-      <article className="flex gap-3 sm:gap-6 p-4 sm:p-6 border-b border-zinc-200 dark:border-zinc-800 group hover:bg-zinc-50 dark:hover:bg-zinc-950 transition-colors">
+      <article className="flex gap-3 sm:gap-5 p-4 sm:p-5 border-b border-line group hover:bg-card-alt transition-colors">
         <Link
           href={`/products/${product.slug}`}
-          className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 overflow-hidden bg-zinc-100 dark:bg-zinc-900"
+          className="relative w-20 h-20 sm:w-24 sm:h-24 flex-shrink-0 overflow-hidden bg-card-alt rounded-img"
           aria-label={`View ${product.name} details`}
         >
           <Image
@@ -64,33 +65,32 @@ export default function ProductCard({ product, viewMode = 'grid' }: ProductCardP
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <div className="min-w-0 flex-1">
-              <p className="text-xs text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-0.5">
-                {product.category.name}
-              </p>
+              <p className="label-tag mb-0.5">{product.category.name}</p>
               <Link
                 href={`/products/${product.slug}`}
-                className="font-semibold text-base sm:text-lg hover:underline underline-offset-2 block truncate"
+                className="font-semibold text-base sm:text-lg text-ink hover:text-brand transition-colors block truncate"
               >
                 {product.name}
               </Link>
-              <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 mt-1 line-clamp-1 sm:line-clamp-2">
+              <p className="text-xs sm:text-sm text-muted mt-1 line-clamp-1 sm:line-clamp-2">
                 {product.shortDescription}
               </p>
-              <StarRating rating={product.rating} showValue className="mt-1.5" />
-            </div>
-            <div className="text-right flex-shrink-0">
-              <div className="font-bold text-base sm:text-lg">{formatPrice(defaultSize.price)}</div>
-              {product.originalPrice && (
-                <div className="text-xs sm:text-sm text-zinc-400 line-through">
-                  {formatPrice(product.originalPrice)}
+              {liveRating && liveRating.count > 0 && (
+                <div dir="ltr" className="mt-1.5">
+                  <StarRating rating={liveRating.avg} showValue />
                 </div>
+              )}
+            </div>
+            <div className="text-end flex-shrink-0">
+              <div className="font-bold text-base sm:text-lg text-ink">{formatPrice(defaultSize.price)}</div>
+              {product.originalPrice && (
+                <div className="text-xs sm:text-sm text-subtle line-through">{formatPrice(product.originalPrice)}</div>
               )}
             </div>
           </div>
         </div>
 
-        {/* List counter + order */}
-        <div className="self-center flex-shrink-0 flex flex-col items-stretch gap-1.5">
+        <div className="self-center flex-shrink-0 flex flex-col items-stretch gap-2">
           <AnimatePresence>
             {qty > 0 && (
               <motion.div
@@ -101,24 +101,10 @@ export default function ProductCard({ product, viewMode = 'grid' }: ProductCardP
                 transition={{ duration: 0.18 }}
                 className="overflow-hidden"
               >
-                <div className="flex items-center border border-zinc-300 dark:border-zinc-700">
-                  <button
-                    onClick={dec}
-                    className="px-2.5 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors text-base font-bold leading-none"
-                    aria-label="Decrease quantity"
-                  >
-                    −
-                  </button>
-                  <span className="px-2 text-sm font-semibold tabular-nums min-w-[1.5rem] text-center">
-                    {qty}
-                  </span>
-                  <button
-                    onClick={inc}
-                    className="px-2.5 py-1.5 hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors text-base font-bold leading-none"
-                    aria-label="Increase quantity"
-                  >
-                    +
-                  </button>
+                <div className="flex items-center border border-line rounded-[8px] overflow-hidden">
+                  <button onClick={dec} className="px-2.5 py-1.5 hover:bg-card-alt transition-colors text-base font-bold leading-none" aria-label="Decrease quantity">−</button>
+                  <span className="px-2 text-sm font-semibold tabular-nums min-w-[1.5rem] text-center">{qty}</span>
+                  <button onClick={inc} className="px-2.5 py-1.5 hover:bg-card-alt transition-colors text-base font-bold leading-none" aria-label="Increase quantity">+</button>
                 </div>
               </motion.div>
             )}
@@ -128,10 +114,10 @@ export default function ProductCard({ product, viewMode = 'grid' }: ProductCardP
             onClick={handleOrderNow}
             disabled={!product.inStock}
             className={cn(
-              'min-w-[44px] min-h-[44px] flex items-center justify-center border transition-all duration-200 text-xs font-semibold tracking-wide px-3',
+              'min-w-[52px] min-h-[40px] flex items-center justify-center rounded-[8px] transition-all duration-200 text-xs font-semibold px-3',
               qty > 0
-                ? 'bg-black border-black text-white dark:bg-white dark:border-white dark:text-black hover:bg-zinc-800 dark:hover:bg-zinc-200'
-                : 'border-zinc-300 dark:border-zinc-700 hover:bg-black hover:border-black hover:text-white dark:hover:bg-white dark:hover:text-black'
+                ? 'bg-brand text-white dark:text-ink hover:bg-accent'
+                : 'border border-line text-muted hover:bg-brand hover:border-brand hover:text-white dark:hover:text-ink'
             )}
             aria-label={qty === 0 ? `Order ${product.name}` : `Confirm order for ${product.name}`}
           >
@@ -145,77 +131,77 @@ export default function ProductCard({ product, viewMode = 'grid' }: ProductCardP
   /* ── GRID MODE ──────────────────────────────────────────────── */
   return (
     <motion.article
-      className="group flex flex-col h-full"
+      className="group flex flex-col h-full bg-card rounded-card shadow-card hover:shadow-card-lg transition-all duration-300"
       aria-label={product.name}
-      whileHover={{ y: -8 }}
-      transition={{ type: 'spring', stiffness: 380, damping: 28 }}
+      whileHover={{ y: -4 }}
+      transition={{ type: 'spring', stiffness: 350, damping: 30 }}
     >
-      {/* Image */}
-      <div className="relative overflow-hidden bg-zinc-100 dark:bg-zinc-900 aspect-square">
-        <Link href={`/products/${product.slug}`} tabIndex={-1} aria-hidden="true">
+      {/* Image — inset with rounded-img inside the card */}
+      <div className="relative overflow-hidden rounded-img m-2 aspect-[4/5] bg-card-alt flex-shrink-0">
+        <Link href={`/products/${product.slug}`} tabIndex={-1} aria-hidden="true" className="absolute inset-0">
           <Image
             src={product.images[0]}
             alt={product.name}
             fill
-            className={`object-cover transition-all duration-700 group-hover:scale-108 ${
+            className={cn(
+              'object-cover transition-transform duration-700 group-hover:scale-105',
               isImageLoaded ? 'opacity-100' : 'opacity-0'
-            }`}
+            )}
             onLoad={() => setIsImageLoaded(true)}
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           />
         </Link>
         {!isImageLoaded && (
-          <div className="absolute inset-0 animate-pulse bg-zinc-200 dark:bg-zinc-800" aria-hidden="true" />
+          <div className="absolute inset-0 animate-pulse bg-card-alt" aria-hidden="true" />
         )}
 
         {/* Badges */}
-        <div className="absolute top-3 left-3 flex flex-col gap-1.5">
-          {product.isNew && <Badge variant="inverted">New</Badge>}
-          {product.bestseller && <Badge>Bestseller</Badge>}
-          {discount && <Badge variant="inverted">-{discount}%</Badge>}
+        <div className="absolute top-2.5 start-2.5 flex flex-col gap-1.5">
+          {product.isNew     && <Badge variant="accent">New</Badge>}
+          {product.bestseller && <Badge variant="default">Bestseller</Badge>}
+          {discount          && <Badge variant="brand">-{discount}%</Badge>}
         </div>
 
-        {/* Quick-view button */}
-        <div className="absolute inset-x-0 bottom-0 p-3 flex justify-end sm:translate-y-full sm:group-hover:translate-y-0 transition-transform duration-300">
+        {/* Quick-view — always visible on mobile, hover-revealed on md+ */}
+        <div className="absolute inset-x-0 bottom-0 md:translate-y-full md:group-hover:translate-y-0 transition-transform duration-300">
           <Link
             href={`/products/${product.slug}`}
-            className="p-2.5 bg-white text-black hover:bg-zinc-100 transition-colors"
+            className="flex items-center justify-center gap-2 w-full py-2.5 text-xs font-semibold bg-ink/85 backdrop-blur-sm text-white hover:bg-ink transition-colors"
             aria-label={`View ${product.name} details`}
           >
             <Eye className="size-3.5" />
+            View Details
           </Link>
         </div>
       </div>
 
       {/* Card content */}
-      <div className="flex flex-col flex-1 p-4">
-        <p className="text-xs text-zinc-400 dark:text-zinc-500 uppercase tracking-wider mb-1">
-          {product.category.name}
-        </p>
+      <div className="flex flex-col flex-1 px-4 pb-4 pt-2">
+        <p className="label-tag mb-1">{product.category.name}</p>
         <Link
           href={`/products/${product.slug}`}
-          className="font-semibold text-base leading-snug mb-1 hover:underline underline-offset-2"
+          className="font-display font-bold text-sm text-ink leading-snug mb-1 hover:text-brand transition-colors"
         >
           {product.name}
         </Link>
-        <p className="text-xs text-zinc-500 dark:text-zinc-400 line-clamp-2 mb-3 flex-1">
-          {product.shortDescription}
-        </p>
+        <p className="text-xs text-muted line-clamp-2 mb-3 flex-1">{product.shortDescription}</p>
 
         {/* Price + rating */}
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <span className="font-bold">{formatPrice(defaultSize.price)}</span>
+            <span className="font-bold text-sm text-ink">{formatPrice(defaultSize.price)}</span>
             {product.originalPrice && (
-              <span className="text-xs text-zinc-400 line-through">
-                {formatPrice(product.originalPrice)}
-              </span>
+              <span className="text-xs text-subtle line-through">{formatPrice(product.originalPrice)}</span>
             )}
           </div>
-          <StarRating rating={product.rating} />
+          {liveRating && liveRating.count > 0 && (
+              <div dir="ltr">
+                <StarRating rating={liveRating.avg} />
+              </div>
+            )}
         </div>
 
-        {/* Quantity counter — slides in when qty > 0 */}
+        {/* Quantity counter */}
         <AnimatePresence>
           {qty > 0 && (
             <motion.div
@@ -226,34 +212,27 @@ export default function ProductCard({ product, viewMode = 'grid' }: ProductCardP
               transition={{ duration: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
               className="overflow-hidden mb-2"
             >
-              <div className="flex items-center border border-zinc-200 dark:border-zinc-800">
+              <div className="flex items-center border border-line rounded-[8px] overflow-hidden">
                 <button
                   onClick={(e) => { e.stopPropagation(); dec() }}
-                  className="flex-1 h-9 flex items-center justify-center text-lg leading-none font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+                  className="flex-1 h-9 flex items-center justify-center text-base font-medium hover:bg-card-alt transition-colors"
                   aria-label="Decrease quantity"
-                >
-                  −
-                </button>
-                <span className="w-10 text-center font-semibold text-sm tabular-nums select-none">
-                  {qty}
-                </span>
+                >−</button>
+                <span className="w-10 text-center font-semibold text-sm tabular-nums select-none">{qty}</span>
                 <button
                   onClick={(e) => { e.stopPropagation(); inc() }}
-                  className="flex-1 h-9 flex items-center justify-center text-lg leading-none font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+                  className="flex-1 h-9 flex items-center justify-center text-base font-medium hover:bg-card-alt transition-colors"
                   aria-label="Increase quantity"
-                >
-                  +
-                </button>
+                >+</button>
               </div>
             </motion.div>
           )}
         </AnimatePresence>
 
-        {/* Order Now button */}
         <button
           onClick={handleOrderNow}
           disabled={!product.inStock}
-          className="w-full py-2.5 bg-black dark:bg-white text-white dark:text-black text-xs font-semibold tracking-wider uppercase flex items-center justify-center gap-2 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full py-2.5 btn-primary text-xs rounded-[8px] disabled:opacity-50 disabled:cursor-not-allowed"
         >
           {qty > 0 ? `Order Now — ${totalPrice}` : '+ Order Now'}
         </button>

@@ -7,6 +7,7 @@ import Header from '@/components/layout/Header'
 import Footer from '@/components/layout/Footer'
 import TodayBanner from '@/components/schedule/TodayBanner'
 import BottomNav from '@/components/layout/BottomNav'
+import DirectionSync from '@/components/layout/DirectionSync'
 
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }))
@@ -24,6 +25,7 @@ export default async function LocaleLayout({
   const messages = await getMessages()
   return (
     <NextIntlClientProvider messages={messages}>
+      <DirectionSync />
       <Providers>
         <a
           href="#main-content"

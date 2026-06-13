@@ -65,7 +65,7 @@ export const products: Product[] = [
     shortDescription: 'Pure cold-pressed orange juice bursting with natural vitamin C',
     description:
       'Start your morning with the purest expression of orange. Our Sunrise Orange is slowly pressed from hand-selected Valencia and Navel oranges at their peak ripeness. No added sugar, no preservatives — just 100% fresh fruit in every bottle. With 124mg of vitamin C per serving, this is nature\'s perfect morning ritual.',
-    price: 5.99,
+    price: 6.99,
     originalPrice: 7.99,
     category: getCategoryById('fresh-juices'),
     images: [
@@ -89,9 +89,8 @@ export const products: Product[] = [
       potassium: 496,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '250ml', price: 3.99 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 5.99 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 7.99 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 3.99 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 6.99 },
     ],
     inStock: true,
     featured: true,
@@ -104,7 +103,7 @@ export const products: Product[] = [
     shortDescription: 'Kale, spinach, cucumber and ginger — the ultimate daily green',
     description:
       'The Green Machine is our flagship cold-pressed formula. A powerful blend of organic kale, baby spinach, crisp cucumber, Granny Smith apple, and fresh ginger root. This nutrient-dense drink delivers a concentrated dose of chlorophyll, antioxidants, and natural energy. Earthy, fresh, and surprisingly smooth.',
-    price: 8.99,
+    price: 9.99,
     category: getCategoryById('cold-pressed'),
     images: [
       u('1610970881699-d43fe6b862f8'),
@@ -127,9 +126,8 @@ export const products: Product[] = [
       potassium: 580,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '250ml', price: 6.49 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 8.99 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 11.49 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 6.49 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 9.99 },
     ],
     inStock: true,
     featured: true,
@@ -143,7 +141,7 @@ export const products: Product[] = [
     shortDescription: 'Wild blueberry, raspberry, and strawberry blended with banana',
     description:
       'A luscious blend of wild blueberries, raspberries, and strawberries creates this deeply purple, antioxidant-rich smoothie. Creamy banana and a hint of vanilla round out the flavour profile. Packed with polyphenols and anthocyanins — beauty food at its finest. One sip and you\'ll understand why this is our most popular smoothie.',
-    price: 7.99,
+    price: 8.99,
     category: getCategoryById('smoothies'),
     images: [
       u('1553361371-9b22f78e8b1d'),
@@ -166,9 +164,8 @@ export const products: Product[] = [
       potassium: 445,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '300ml', price: 5.99 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 7.99 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 10.49 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 5.99 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 8.99 },
     ],
     inStock: true,
     featured: true,
@@ -181,7 +178,7 @@ export const products: Product[] = [
     shortDescription: 'Mango, pineapple, and passion fruit in pure coconut water',
     description:
       'Close your eyes and let Tropical Paradise transport you. Ripe Alphonso mangoes, sweet golden pineapple, and tangy passion fruit are blended with pure coconut water for natural hydration. A touch of lime brings brightness. Vibrant, exotic, and utterly refreshing — sunshine in a bottle.',
-    price: 9.99,
+    price: 10.99,
     originalPrice: 11.99,
     category: getCategoryById('tropical'),
     images: [
@@ -205,9 +202,8 @@ export const products: Product[] = [
       potassium: 520,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '300ml', price: 6.99 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 9.99 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 12.99 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 6.99 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 10.99 },
     ],
     inStock: true,
     featured: true,
@@ -221,7 +217,7 @@ export const products: Product[] = [
     shortDescription: 'Master cleanse-inspired with lemon, ginger, cayenne, and turmeric',
     description:
       'Inspired by the legendary master cleanse, this powerful tonic combines fresh lemon juice, cold-pressed ginger, a pinch of cayenne pepper, golden turmeric, and a touch of raw maple syrup. Alkalising, anti-inflammatory, and metabolism-boosting. Best taken first thing in the morning on an empty stomach for maximum effect.',
-    price: 6.99,
+    price: 4.99,
     category: getCategoryById('fresh-juices'),
     images: [
       u('1598300042247-d088f8ab3a91'),
@@ -244,9 +240,9 @@ export const products: Product[] = [
       potassium: 210,
     },
     sizes: [
-      { id: 'sm', label: 'Shot', volume: '60ml', price: 2.99 },
+      { id: 'sm', label: 'Shot',   volume: '60ml',  price: 2.99 },
       { id: 'md', label: 'Medium', volume: '250ml', price: 4.99 },
-      { id: 'lg', label: 'Large', volume: '500ml', price: 6.99 },
+      { id: 'lg', label: 'Large',  volume: '500ml', price: 6.99 },
     ],
     inStock: true,
     featured: false,
@@ -259,7 +255,7 @@ export const products: Product[] = [
     shortDescription: 'Beetroot, carrot, apple, and ginger for athletic performance',
     description:
       'Beloved by athletes and wellness enthusiasts alike, Beet Power harnesses the natural nitrates in raw beetroot to enhance blood flow and endurance. Combined with sweet carrot, Granny Smith apple, and zingy ginger, this earthy, vibrant juice is as beautiful as it is beneficial. Drink 2–3 hours before exercise for peak performance.',
-    price: 8.49,
+    price: 9.49,
     category: getCategoryById('cold-pressed'),
     images: [
       u('1593781484081-97a50be5cde8'),
@@ -282,9 +278,8 @@ export const products: Product[] = [
       potassium: 680,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '250ml', price: 5.99 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 8.49 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 10.99 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 5.99 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 9.49 },
     ],
     inStock: true,
     featured: false,
@@ -297,7 +292,7 @@ export const products: Product[] = [
     shortDescription: 'Refreshing watermelon with fresh mint and a squeeze of lime',
     description:
       'Nothing captures summer quite like fresh watermelon juice. We press seedless watermelons at their sweetest peak, then add fresh garden mint and a bright squeeze of lime. The result is the most refreshing drink imaginable — hydrating, light, and endlessly drinkable. Perfect post-workout or on a warm afternoon.',
-    price: 5.99,
+    price: 6.49,
     category: getCategoryById('fresh-juices'),
     images: [
       u('1571506165871-ee72a35bc9d4'),
@@ -320,9 +315,8 @@ export const products: Product[] = [
       potassium: 320,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '300ml', price: 3.99 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 5.99 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 7.49 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 3.99 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 6.49 },
     ],
     inStock: true,
     featured: false,
@@ -336,7 +330,7 @@ export const products: Product[] = [
     shortDescription: 'Orange, pink grapefruit, lemon and lime in one powerful glass',
     description:
       'Four citrus fruits unite in our flagship Citrus Supreme. Blood orange and ruby grapefruit provide the base, while fresh lemon and lime add sharp, aromatic brightness. A light touch of raw honey softens the edges. This is citrus at its most bold, complex and satisfying. An immunity powerhouse in every sip.',
-    price: 6.99,
+    price: 7.99,
     category: getCategoryById('citrus'),
     images: [
       u('1622597467836-f3e6a073a098'),
@@ -359,9 +353,8 @@ export const products: Product[] = [
       potassium: 442,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '250ml', price: 4.49 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 6.99 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 8.99 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 4.49 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 7.99 },
     ],
     inStock: true,
     featured: true,
@@ -374,7 +367,7 @@ export const products: Product[] = [
     shortDescription: 'Sweet Alphonso mango blended with pineapple and toasted coconut',
     description:
       'Mango Tango is a vibrant celebration of the world\'s finest mango — the Alphonso. We blend it with golden pineapple juice and stir in lightly toasted coconut milk for creaminess and depth. Aromatic, sweet, and luxuriously smooth, this tropical smoothie is a guaranteed mood lifter. Close your eyes. You\'re somewhere beautiful.',
-    price: 8.99,
+    price: 9.99,
     category: getCategoryById('tropical'),
     images: [
       u('1601493700631-2b16ec4b4716'),
@@ -397,9 +390,8 @@ export const products: Product[] = [
       potassium: 390,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '300ml', price: 5.99 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 8.99 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 11.49 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 5.99 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 9.99 },
     ],
     inStock: true,
     featured: false,
@@ -412,7 +404,7 @@ export const products: Product[] = [
     shortDescription: 'Cold-pressed Granny Smith and Fuji apple with fresh ginger',
     description:
       'Crisp and clean, Apple Crisp is the purist\'s juice. We cold-press a blend of tart Granny Smith and sweet Fuji apples, then add a generous knob of fresh ginger for warmth and zing. Lemon brightens the whole thing. Simple, honest, and absolutely delicious. Our most versatile juice — perfect morning, noon or night.',
-    price: 5.49,
+    price: 5.99,
     category: getCategoryById('fresh-juices'),
     images: [
       u('1560806887-1e4a045e5e72'),
@@ -435,9 +427,8 @@ export const products: Product[] = [
       potassium: 295,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '250ml', price: 3.49 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 5.49 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 6.99 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 3.49 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 5.99 },
     ],
     inStock: true,
     featured: false,
@@ -450,7 +441,7 @@ export const products: Product[] = [
     shortDescription: 'Cucumber, celery, spinach, apple and mint — the ultimate refresh',
     description:
       'Our most powerful cleansing green blend. Cooling cucumber and crisp celery form the hydrating base, while organic baby spinach adds deep chlorophyll content. Granny Smith apple provides just enough sweetness, and fresh mint leaves deliver a refreshing, almost menthol-like finish. This is the juice your body craves after overindulgence.',
-    price: 9.49,
+    price: 10.49,
     category: getCategoryById('cold-pressed'),
     images: [
       u('1547592166-23ac45744acd'),
@@ -473,9 +464,8 @@ export const products: Product[] = [
       potassium: 520,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '250ml', price: 6.99 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 9.49 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 12.49 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 6.99 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 10.49 },
     ],
     inStock: true,
     featured: false,
@@ -489,7 +479,7 @@ export const products: Product[] = [
     shortDescription: 'Golden carrot, turmeric, ginger, and orange — anti-inflammatory powerhouse',
     description:
       'Radiant in colour and anti-inflammatory in power, Carrot Gold is built around sweet organic carrots amplified with the dynamic duo of turmeric and ginger. Fresh orange juice lightens the earthy notes and adds a citrus dimension. A small amount of black pepper activates the turmeric\'s curcumin absorption. Beautiful inside and out.',
-    price: 7.49,
+    price: 8.49,
     category: getCategoryById('cold-pressed'),
     images: [
       u('1540420773420-8cc57b8e3e80'),
@@ -512,9 +502,8 @@ export const products: Product[] = [
       potassium: 620,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '250ml', price: 4.99 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 7.49 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 9.99 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 4.99 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 8.49 },
     ],
     inStock: true,
     featured: false,
@@ -527,7 +516,7 @@ export const products: Product[] = [
     shortDescription: 'Sun-ripened strawberries, banana, and orange in almond milk',
     description:
       'Strawberry Sunrise is the smoothie that converts skeptics into believers. We use only sun-ripened, field-fresh strawberries at their peak sweetness, blended with creamy banana, fresh orange juice, and unsweetened almond milk. A ribbon of vanilla bean perfumes the whole thing. Bright, creamy, and utterly addictive.',
-    price: 7.99,
+    price: 8.99,
     category: getCategoryById('smoothies'),
     images: [
       u('1464965911861-746a04b4bca6'),
@@ -550,9 +539,8 @@ export const products: Product[] = [
       potassium: 468,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '300ml', price: 5.49 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 7.99 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 10.49 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 5.49 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 8.99 },
     ],
     inStock: true,
     featured: true,
@@ -565,7 +553,7 @@ export const products: Product[] = [
     shortDescription: 'Activated charcoal, lemon, ginger, and honey — the digestive disruptor',
     description:
       'Our most striking drink, Charcoal Lemonade is as dramatic in appearance as it is effective. Food-grade activated charcoal is combined with freshly squeezed lemon, cold-pressed ginger, raw local honey, and pure spring water. The charcoal acts as a gentle binder, supporting digestive health. Striking black colour, surprisingly delicious taste.',
-    price: 8.99,
+    price: 9.99,
     category: getCategoryById('citrus'),
     images: [
       u('1556679343-c7306c1976bc'),
@@ -588,9 +576,8 @@ export const products: Product[] = [
       potassium: 128,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '250ml', price: 5.99 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 8.99 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 11.99 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 5.99 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 9.99 },
     ],
     inStock: true,
     featured: false,
@@ -604,7 +591,7 @@ export const products: Product[] = [
     shortDescription: 'Young coconut, pineapple, vanilla, and a hint of sea salt',
     description:
       'Coconut Bliss is meditation in a bottle. Young coconut water forms the hydrating base, enriched with creamy coconut flesh blended into a silky consistency. Fresh pineapple adds a bright tropical note, a split vanilla bean brings warmth and sweetness, and a pinch of Himalayan sea salt enhances every flavour. Deeply nourishing and utterly blissful.',
-    price: 9.49,
+    price: 10.49,
     originalPrice: 10.99,
     category: getCategoryById('tropical'),
     images: [
@@ -628,9 +615,8 @@ export const products: Product[] = [
       potassium: 480,
     },
     sizes: [
-      { id: 'sm', label: 'Small', volume: '300ml', price: 6.49 },
-      { id: 'md', label: 'Medium', volume: '500ml', price: 9.49 },
-      { id: 'lg', label: 'Large', volume: '750ml', price: 12.49 },
+      { id: 'cup',    label: 'Cup',    volume: '300ml', price: 6.49 },
+      { id: 'bottle', label: 'Bottle', volume: '600ml', price: 10.49 },
     ],
     inStock: true,
     featured: true,
@@ -668,7 +654,7 @@ export const products: Product[] = [
     },
     sizes: [
       { id: 'sm', label: 'Regular', volume: '350g', price: 11.99 },
-      { id: 'lg', label: 'Large', volume: '500g', price: 15.99 },
+      { id: 'lg', label: 'Large',   volume: '500g', price: 15.99 },
     ],
     inStock: true,
     featured: true,
@@ -706,7 +692,7 @@ export const products: Product[] = [
     },
     sizes: [
       { id: 'sm', label: 'Regular', volume: '300g', price: 8.49 },
-      { id: 'lg', label: 'Large', volume: '450g', price: 11.49 },
+      { id: 'lg', label: 'Large',   volume: '450g', price: 11.49 },
     ],
     inStock: true,
     featured: false,
