@@ -70,6 +70,7 @@ interface CartContextValue {
   addItem: (product: Product, size: ProductSize) => void
   removeItem: (productId: string, sizeId: string) => void
   updateQuantity: (productId: string, sizeId: string, quantity: number) => void
+  setItemQuantity: (product: Product, size: ProductSize, quantity: number) => void
   clearCart: () => void
   applyPromo: (code: string) => boolean
   removePromo: () => void
@@ -131,6 +132,25 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     dispatch({ type: 'UPDATE_QUANTITY', productId, sizeId, quantity })
   }, [])
 
+  // Silently set a product+size to a specific quantity (no toast). Used by "Order Now".
+  const setItemQuantity = useCallback((product: Product, size: ProductSize, quantity: number) => {
+    const existing = state.items.find(
+      (i) => i.product.id === product.id && i.selectedSize.id === size.id
+    )
+    if (quantity <= 0) {
+      if (existing) dispatch({ type: 'REMOVE_ITEM', productId: product.id, sizeId: size.id })
+      return
+    }
+    if (existing) {
+      dispatch({ type: 'UPDATE_QUANTITY', productId: product.id, sizeId: size.id, quantity })
+    } else {
+      dispatch({ type: 'ADD_ITEM', product, size })
+      if (quantity > 1) {
+        dispatch({ type: 'UPDATE_QUANTITY', productId: product.id, sizeId: size.id, quantity })
+      }
+    }
+  }, [state.items])
+
   const clearCart = useCallback(() => {
     dispatch({ type: 'CLEAR_CART' })
   }, [])
@@ -182,6 +202,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
         addItem,
         removeItem,
         updateQuantity,
+        setItemQuantity,
         clearCart,
         applyPromo,
         removePromo,

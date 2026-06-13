@@ -1,8 +1,9 @@
 'use client'
 
-import Link from 'next/link'
+import { Link } from '@/i18n/navigation'
 import { motion } from 'framer-motion'
 import { ArrowRight } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import { getFeaturedProducts } from '@/data/products'
 import ProductCard from '@/components/products/ProductCard'
 import { StaggerContainer, staggerItem } from '@/components/ui/AnimateOnScroll'
@@ -10,6 +11,7 @@ import AnimateOnScroll from '@/components/ui/AnimateOnScroll'
 import LiquidWave from './LiquidWave'
 
 export default function FeaturedProducts() {
+  const t = useTranslations('featured')
   const featured = getFeaturedProducts().slice(0, 4)
 
   return (
@@ -23,11 +25,11 @@ export default function FeaturedProducts() {
           <AnimateOnScroll direction="left">
             <div>
               <p className="text-xs font-semibold tracking-[0.3em] uppercase text-zinc-400 dark:text-zinc-600 mb-3">
-                — Bestsellers
+                — {t('eyebrow')}
               </p>
               <h2 id="featured-heading" className="heading-lg">
-                Featured<br />
-                <span className="font-serif italic">Favourites</span>
+                {t('heading')}<br />
+                <span className="font-serif italic">{t('headingItalic')}</span>
               </h2>
             </div>
           </AnimateOnScroll>
@@ -38,8 +40,8 @@ export default function FeaturedProducts() {
                 href="/products"
                 className="inline-flex items-center gap-2 text-sm font-semibold tracking-wider uppercase text-zinc-500 dark:text-zinc-400 hover:text-black dark:hover:text-white transition-colors group"
               >
-                View All
-                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1" />
+                {t('viewAll')}
+                <ArrowRight className="size-4 transition-transform duration-200 group-hover:translate-x-1 rtl:rotate-180" />
               </Link>
             </motion.div>
           </AnimateOnScroll>

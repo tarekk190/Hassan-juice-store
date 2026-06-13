@@ -13,6 +13,7 @@ const config: Config = {
       fontFamily: {
         sans: ['var(--font-inter)', 'system-ui', 'sans-serif'],
         serif: ['var(--font-playfair)', 'Georgia', 'serif'],
+        arabic: ['var(--font-cairo)', 'system-ui', 'sans-serif'],
       },
       scale: {
         '102': '1.02',

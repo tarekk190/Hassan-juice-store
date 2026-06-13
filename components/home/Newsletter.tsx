@@ -3,9 +3,11 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowRight, Check } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import AnimateOnScroll from '@/components/ui/AnimateOnScroll'
 
 export default function Newsletter() {
+  const t = useTranslations('newsletter')
   const [email, setEmail] = useState('')
   const [status, setStatus] = useState<'idle' | 'loading' | 'success' | 'error'>('idle')
 
@@ -34,15 +36,14 @@ export default function Newsletter() {
         <div className="max-w-2xl mx-auto text-center">
           <AnimateOnScroll direction="up">
             <p className="text-xs font-semibold tracking-[0.3em] uppercase text-zinc-500 mb-4">
-              — Stay Nourished
+              — {t('eyebrow')}
             </p>
             <h2 id="newsletter-heading" className="font-serif text-4xl md:text-5xl font-bold mb-4">
-              Join the Hassan<br />
-              <span className="italic font-serif text-white/70">Community</span>
+              {t('heading')}<br />
+              <span className="italic font-serif text-white/70">{t('headingItalic')}</span>
             </h2>
             <p className="text-zinc-400 text-base mb-8 leading-relaxed">
-              Subscribe for exclusive offers, new product launches, seasonal recipes, and wellness
-              tips delivered straight to your inbox. First order? Enjoy 15% off.
+              {t('description')}
             </p>
           </AnimateOnScroll>
 
@@ -56,26 +57,26 @@ export default function Newsletter() {
                 <div className="size-8 bg-white rounded-full flex items-center justify-center flex-shrink-0">
                   <Check className="size-5 text-black" />
                 </div>
-                <div className="text-left">
-                  <p className="font-semibold">You&apos;re in!</p>
-                  <p className="text-sm text-zinc-400">Check your inbox for your welcome discount code.</p>
+                <div className="text-start">
+                  <p className="font-semibold">{t('successTitle')}</p>
+                  <p className="text-sm text-zinc-400">{t('successText')}</p>
                 </div>
               </motion.div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3" noValidate>
                 <label htmlFor="newsletter-email" className="sr-only">
-                  Email address
+                  {t('emailLabel')}
                 </label>
                 <input
                   id="newsletter-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
+                  placeholder={t('placeholder')}
                   required
                   disabled={status === 'loading'}
                   className="flex-1 bg-transparent border border-zinc-700 px-5 py-3.5 text-sm text-white placeholder-zinc-600 focus:outline-none focus:border-white transition-colors disabled:opacity-60"
-                  aria-label="Email address for newsletter"
+                  aria-label={t('emailLabel')}
                 />
                 <motion.button
                   type="submit"
@@ -88,8 +89,8 @@ export default function Newsletter() {
                     <span className="size-4 border-2 border-black border-t-transparent rounded-full animate-spin" />
                   ) : (
                     <>
-                      Subscribe
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
+                      {t('subscribe')}
+                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1 rtl:rotate-180" />
                     </>
                   )}
                 </motion.button>
@@ -104,7 +105,7 @@ export default function Newsletter() {
             viewport={{ once: true }}
             transition={{ delay: 0.4, duration: 0.6 }}
           >
-            By subscribing you agree to our Privacy Policy. Unsubscribe anytime.
+            {t('privacy')}
           </motion.p>
         </div>
       </div>

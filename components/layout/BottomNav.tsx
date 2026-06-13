@@ -1,35 +1,47 @@
 'use client'
 
-import Link from 'next/link'
-import { usePathname } from 'next/navigation'
+import { usePathname, Link } from '@/i18n/navigation'
+import { useTranslations } from 'next-intl'
 import { motion } from 'framer-motion'
-import { GlassWater, Leaf, Croissant } from 'lucide-react'
+import { GlassWater, Leaf, Croissant, Blend, CalendarClock } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-const navItems = [
-  {
-    href: '/categories/fresh-juices',
-    label: 'Juices',
-    ariaLabel: 'Fresh Juices',
-    Icon: GlassWater,
-  },
-  {
-    href: '/categories/smoothies',
-    label: 'Smoothies',
-    ariaLabel: 'Smoothies',
-    Icon: Leaf,
-  },
-  {
-    href: '/categories/light-breakfast',
-    label: 'Breakfast',
-    ariaLabel: 'Light Breakfast',
-    Icon: Croissant,
-    isRtl: true,
-  },
-]
-
 export default function BottomNav() {
+  const t = useTranslations('bottomNav')
   const pathname = usePathname()
+
+  const navItems = [
+    {
+      href: '/categories/fresh-juices' as const,
+      label: t('juices'),
+      ariaLabel: t('juices'),
+      Icon: GlassWater,
+    },
+    {
+      href: '/categories/smoothies' as const,
+      label: t('smoothies'),
+      ariaLabel: t('smoothies'),
+      Icon: Leaf,
+    },
+    {
+      href: '/categories/light-breakfast' as const,
+      label: t('breakfast'),
+      ariaLabel: t('breakfast'),
+      Icon: Croissant,
+    },
+    {
+      href: '/build' as const,
+      label: t('build'),
+      ariaLabel: t('build'),
+      Icon: Blend,
+    },
+    {
+      href: '/schedules' as const,
+      label: t('schedule'),
+      ariaLabel: t('schedule'),
+      Icon: CalendarClock,
+    },
+  ]
 
   return (
     <nav
@@ -38,7 +50,7 @@ export default function BottomNav() {
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
       <div className="flex items-stretch">
-        {navItems.map(({ href, label, ariaLabel, Icon, isRtl }) => {
+        {navItems.map(({ href, label, ariaLabel, Icon }) => {
           const isActive = pathname === href
           return (
             <motion.div
@@ -75,11 +87,8 @@ export default function BottomNav() {
                 <span
                   className={cn(
                     'text-[10px] tracking-wide leading-none',
-                    isActive ? 'font-bold' : 'font-medium',
-                    isRtl && 'font-sans'
+                    isActive ? 'font-bold' : 'font-medium'
                   )}
-                  dir={isRtl ? 'rtl' : undefined}
-                  lang={isRtl ? 'ar' : undefined}
                 >
                   {label}
                 </span>

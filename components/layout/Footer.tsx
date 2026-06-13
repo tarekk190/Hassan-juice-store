@@ -1,21 +1,8 @@
-import Link from 'next/link'
+'use client'
+
+import { useTranslations } from 'next-intl'
+import { Link } from '@/i18n/navigation'
 import { Instagram, Twitter, Facebook, Youtube, Mail, Phone, MapPin } from 'lucide-react'
-
-const shopLinks = [
-  { href: '/products', label: 'All Products' },
-  { href: '/categories/fresh-juices', label: 'Fresh Juices' },
-  { href: '/categories/cold-pressed', label: 'Cold-Pressed' },
-  { href: '/categories/smoothies', label: 'Smoothies' },
-  { href: '/categories/citrus', label: 'Citrus' },
-]
-
-const companyLinks = [
-  { href: '/about', label: 'Our Story' },
-  { href: '/about#mission', label: 'Mission' },
-  { href: '/contact', label: 'Contact' },
-  { href: '/auth/login', label: 'My Account' },
-  { href: '/auth/signup', label: 'Join the Family' },
-]
 
 const socialLinks = [
   { href: '#', label: 'Instagram', icon: Instagram },
@@ -25,6 +12,24 @@ const socialLinks = [
 ]
 
 export default function Footer() {
+  const t = useTranslations('footer')
+
+  const shopLinks = [
+    { href: '/products', label: t('links.allProducts') },
+    { href: '/categories/fresh-juices', label: t('links.freshJuices') },
+    { href: '/categories/cold-pressed', label: t('links.coldPressed') },
+    { href: '/categories/smoothies', label: t('links.smoothies') },
+    { href: '/categories/citrus', label: t('links.citrus') },
+  ]
+
+  const companyLinks = [
+    { href: '/about', label: t('links.ourStory') },
+    { href: '/about#mission', label: t('links.mission') },
+    { href: '/contact', label: t('contact') },
+    { href: '/auth/login', label: t('links.myAccount') },
+    { href: '/auth/signup', label: t('links.joinFamily') },
+  ]
+
   return (
     <footer className="bg-black text-white pb-16 lg:pb-0" aria-label="Site footer">
       <div className="container-main">
@@ -34,19 +39,18 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <Link href="/" className="flex flex-col leading-none mb-4 group">
               <span className="font-serif text-3xl font-black tracking-[0.15em] uppercase text-white">HASSAN</span>
-              <span className="text-[10px] tracking-[0.4em] uppercase font-medium text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5 ml-0.5">Fresh Juice</span>
-              <span className="text-sm text-zinc-600 mt-1 ml-0.5" dir="rtl" lang="ar">أكيد أحلى</span>
+              <span className="text-[10px] tracking-[0.4em] uppercase font-medium text-zinc-500 group-hover:text-zinc-400 transition-colors mt-0.5 ms-0.5">Fresh Juice</span>
+              <span className="text-sm text-zinc-600 mt-1 ms-0.5">أكيد أحلى</span>
             </Link>
             <p className="text-zinc-400 text-sm leading-relaxed mb-6">
-              Cold-pressed juices and smoothies crafted from the finest whole fruits and vegetables.
-              No additives. No compromise. Pure nourishment.
+              {t('tagline')}
             </p>
             <div className="flex items-center gap-3">
               {socialLinks.map(({ href, label, icon: Icon }) => (
                 <a
                   key={label}
                   href={href}
-                  aria-label={`Follow Hassan Fresh Juice on ${label}`}
+                  aria-label={t('follow', { platform: label })}
                   className="p-2 border border-zinc-700 text-zinc-400 hover:border-white hover:text-white transition-colors duration-200"
                 >
                   <Icon className="size-4" />
@@ -58,7 +62,7 @@ export default function Footer() {
           {/* Shop links */}
           <div>
             <h3 className="text-xs font-semibold tracking-widest uppercase mb-6 text-white">
-              Shop
+              {t('shop')}
             </h3>
             <ul className="space-y-3">
               {shopLinks.map(({ href, label }) => (
@@ -77,7 +81,7 @@ export default function Footer() {
           {/* Company links */}
           <div>
             <h3 className="text-xs font-semibold tracking-widest uppercase mb-6 text-white">
-              Company
+              {t('company')}
             </h3>
             <ul className="space-y-3">
               {companyLinks.map(({ href, label }) => (
@@ -96,7 +100,7 @@ export default function Footer() {
           {/* Contact */}
           <div>
             <h3 className="text-xs font-semibold tracking-widest uppercase mb-6 text-white">
-              Contact
+              {t('contact')}
             </h3>
             <ul className="space-y-4">
               <li className="flex items-start gap-3">
@@ -120,9 +124,9 @@ export default function Footer() {
               </li>
             </ul>
             <div className="mt-6">
-              <h4 className="text-xs text-zinc-500 uppercase tracking-wider mb-2">Hours</h4>
-              <p className="text-sm text-zinc-400">Mon – Fri: 7am – 7pm</p>
-              <p className="text-sm text-zinc-400">Sat – Sun: 8am – 5pm</p>
+              <h4 className="text-xs text-zinc-500 uppercase tracking-wider mb-2">{t('hours')}</h4>
+              <p className="text-sm text-zinc-400">{t('weekdays')}</p>
+              <p className="text-sm text-zinc-400">{t('weekends')}</p>
             </div>
           </div>
         </div>
@@ -130,17 +134,17 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="py-6 border-t border-zinc-800 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-xs text-zinc-500">
-            &copy; {new Date().getFullYear()} Hassan Fresh Juice. All rights reserved.
+            &copy; {new Date().getFullYear()} Hassan Fresh Juice. {t('copyright')}
           </p>
           <div className="flex items-center gap-6">
             <Link href="#" className="text-xs text-zinc-500 hover:text-white transition-colors">
-              Privacy Policy
+              {t('privacy')}
             </Link>
             <Link href="#" className="text-xs text-zinc-500 hover:text-white transition-colors">
-              Terms of Service
+              {t('terms')}
             </Link>
             <Link href="#" className="text-xs text-zinc-500 hover:text-white transition-colors">
-              Shipping Policy
+              {t('shipping')}
             </Link>
           </div>
         </div>

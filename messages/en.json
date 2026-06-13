@@ -1,0 +1,251 @@
+{
+  "metadata": {
+    "home": {
+      "title": "Hassan Fresh Juice | Premium Cold-Pressed Juices",
+      "description": "Premium fresh-pressed juices crafted from the finest whole fruits. No additives, no compromise."
+    },
+    "about": {
+      "title": "Our Story",
+      "description": "Learn about Hassan Fresh Juice — our story, mission, and the values that drive us."
+    },
+    "contact": {
+      "title": "Contact Us",
+      "description": "Get in touch with Hassan Fresh Juice. We'd love to hear from you."
+    },
+    "products": {
+      "title": "All Products",
+      "description": "Browse our full range of cold-pressed juices, smoothies, and wellness drinks."
+    }
+  },
+  "nav": {
+    "juices": "Juices",
+    "smoothies": "Smoothies",
+    "breakfast": "Breakfast",
+    "build": "Build",
+    "about": "About",
+    "contact": "Contact",
+    "mySchedules": "My Schedules",
+    "signIn": "Sign In",
+    "createAccount": "Create Account",
+    "searchPlaceholder": "Search juices, smoothies, ingredients...",
+    "openSearch": "Open search",
+    "closeSearch": "Close search",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "switchLanguage": "عربي",
+    "home": "Hassan Fresh Juice — Home"
+  },
+  "hero": {
+    "slides": [
+      {
+        "eyebrow": "Cold-Pressed Daily",
+        "headline": "Drink the\nPure Truth",
+        "subheadline": "No additives. No preservatives. Just whole fruits, pressed to perfection and bottled within hours of harvest.",
+        "cta": "Shop Now",
+        "ctaSecondary": "Our Story"
+      },
+      {
+        "eyebrow": "Summer Tropical Edit",
+        "headline": "Exotic.\nVibrant.\nUnstoppable.",
+        "subheadline": "Alphonso mango, passion fruit, golden pineapple and coconut water. Nature's sweetest collection.",
+        "cta": "Explore Tropical",
+        "ctaSecondary": "View All"
+      },
+      {
+        "eyebrow": "Green & Cold-Pressed",
+        "headline": "Reset.\nRecharge.\nRevive.",
+        "subheadline": "Raw ginger, lemon, turmeric, and cold-pressed greens — our most powerful blends to reset your body.",
+        "cta": "Shop Green",
+        "ctaSecondary": "Learn More"
+      }
+    ],
+    "prevSlide": "Previous slide",
+    "nextSlide": "Next slide",
+    "slide": "Slide"
+  },
+  "featured": {
+    "eyebrow": "Bestsellers",
+    "heading": "Featured",
+    "headingItalic": "Favourites",
+    "viewAll": "View All"
+  },
+  "philosophy": {
+    "eyebrow": "Our Philosophy",
+    "heading": "Nourishment",
+    "headingLine2": "without",
+    "headingItalic": "compromise.",
+    "p1": "Hassan Fresh Juice was born from a simple belief: what you put into your body should be as pure and honest as nature intended. Founded after years of frustration with juice brands that dilute, sweeten, and process the goodness out of their products.",
+    "p2": "Every bottle starts with whole fruits and vegetables from trusted farms. Cold-pressed the same day. No compromises. No shortcuts. Just pure, living nutrition —",
+    "cta": "Read Our Story",
+    "values": {
+      "organic": { "title": "Organic First", "description": "We source organic produce wherever possible, working with farms we trust and visit personally." },
+      "coldPressed": { "title": "Cold-Pressed", "description": "Our hydraulic press extracts maximum nutrients without heat, preserving every enzyme and vitamin." },
+      "noAdditives": { "title": "No Additives", "description": "Zero added sugar, artificial flavours, preservatives or fillers. Ever. What you see is what you get." },
+      "pressedDaily": { "title": "Pressed Daily", "description": "Every bottle is pressed fresh and delivered within 24 hours to ensure peak nutritional value." }
+    },
+    "stats": {
+      "products": { "value": "15+", "label": "Unique Products" },
+      "customers": { "value": "50K+", "label": "Happy Customers" },
+      "natural": { "value": "100%", "label": "Natural Ingredients" },
+      "farm": { "value": "24hr", "label": "Farm to Bottle" }
+    }
+  },
+  "categories": {
+    "eyebrow": "Explore",
+    "heading": "Shop by",
+    "headingItalic": "Category",
+    "explore": "Explore",
+    "browse": "Browse {name}",
+    "scheduleCard": {
+      "name": "Schedule",
+      "description": "Set up recurring daily or weekly orders"
+    },
+    "buildCard": {
+      "name": "Build",
+      "description": "Create your perfect custom juice blend"
+    }
+  },
+  "newsletter": {
+    "eyebrow": "Stay Nourished",
+    "heading": "Join the Hassan",
+    "headingItalic": "Community",
+    "description": "Subscribe for exclusive offers, new product launches, seasonal recipes, and wellness tips delivered straight to your inbox. First order? Enjoy 15% off.",
+    "placeholder": "your@email.com",
+    "subscribe": "Subscribe",
+    "successTitle": "You're in!",
+    "successText": "Check your inbox for your welcome discount code.",
+    "privacy": "By subscribing you agree to our Privacy Policy. Unsubscribe anytime.",
+    "emailLabel": "Email address for newsletter"
+  },
+  "footer": {
+    "tagline": "Cold-pressed juices and smoothies crafted from the finest whole fruits and vegetables. No additives. No compromise. Pure nourishment.",
+    "shop": "Shop",
+    "company": "Company",
+    "contact": "Contact",
+    "hours": "Hours",
+    "weekdays": "Mon – Fri: 7am – 7pm",
+    "weekends": "Sat – Sun: 8am – 5pm",
+    "copyright": "All rights reserved.",
+    "privacy": "Privacy Policy",
+    "terms": "Terms of Service",
+    "shipping": "Shipping Policy",
+    "follow": "Follow Hassan Fresh Juice on {platform}",
+    "links": {
+      "allProducts": "All Products",
+      "freshJuices": "Fresh Juices",
+      "coldPressed": "Cold-Pressed",
+      "smoothies": "Smoothies",
+      "citrus": "Citrus",
+      "ourStory": "Our Story",
+      "mission": "Mission",
+      "myAccount": "My Account",
+      "joinFamily": "Join the Family"
+    }
+  },
+  "bottomNav": {
+    "juices": "Juices",
+    "smoothies": "Smoothies",
+    "breakfast": "Breakfast",
+    "build": "Build",
+    "schedule": "Schedule"
+  },
+  "about": {
+    "hero": {
+      "eyebrow": "Our Story",
+      "heading1": "Pure.",
+      "heading2": "Honest.",
+      "headingItalic": "Nourishing.",
+      "description": "Hassan Fresh Juice was born from a simple frustration: every juice on the market was diluted, sweetened, or processed beyond recognition. We decided to do it properly. No compromises."
+    },
+    "origin": {
+      "eyebrow": "How It Started",
+      "heading1": "A kitchen.",
+      "heading2": "A conviction.",
+      "headingItalic": "A company.",
+      "p1": "In 2019, Hassan — a clinical nutritionist who had spent a decade helping patients manage chronic illness through diet — grew frustrated. His patients wanted to drink more fruits and vegetables, but every juice they could buy was full of sugar, water, and artificial nonsense.",
+      "p2": "So he started making his own. He bought a hydraulic cold-press machine, sourced organic produce directly from three farms upstate, and started selling at his local Brooklyn farmers market every Saturday.",
+      "p3": "Within three months, he had a waiting list. Hassan Fresh Juice was born — not from a business plan or a pivot deck, but from a genuine belief that people deserved better, and the stubbornness to deliver it."
+    },
+    "philosophy": {
+      "eyebrow": "Our Philosophy",
+      "heading": "Nature's best,",
+      "headingItalic": "nothing less.",
+      "p1": "Every cup begins at the source — hand-selected fruits, pressed and served fresh. No powders. No syrups. No shortcuts. The fruit does all the talking.",
+      "p2": "Whether it's a vibrant watermelon slush, a cool green mint blend, or an electric blue lemonade — every colour you see is real, every flavour is honest.",
+      "p3": "That is the whole philosophy."
+    },
+    "values": {
+      "eyebrow": "What Drives Us",
+      "heading": "Our Values",
+      "items": {
+        "nature": { "title": "Rooted in Nature", "description": "Everything starts with the land. We partner with certified organic farms that share our commitment to soil health, biodiversity, and sustainable agriculture." },
+        "planet": { "title": "Planet Conscious", "description": "Our bottles are made from 100% recycled materials. Our production facilities run on renewable energy. We offset 150% of our carbon footprint annually." },
+        "community": { "title": "Community First", "description": "We donate 2% of every sale to urban farming initiatives and food access programmes in communities that need it most." },
+        "science": { "title": "Science-Led", "description": "Every product is developed with nutritional scientists and dietitians to ensure maximum bioavailability of nutrients in every bottle." }
+      }
+    },
+    "team": {
+      "eyebrow": "The People",
+      "heading": "Meet the Team"
+    },
+    "milestones": [
+      { "year": "2019", "event": "Hassan Fresh Juice founded in a Brooklyn kitchen with 3 products and a farmers market stall." },
+      { "year": "2020", "event": "Opened our first dedicated cold-press facility in New York." },
+      { "year": "2021", "event": "Launched online delivery. Reached 10,000 loyal subscribers." },
+      { "year": "2022", "event": "Achieved B-Corp certification and launched our community farming fund." },
+      { "year": "2023", "event": "Expanded to 6 cities. 50,000+ customers. 15 products in our range." },
+      { "year": "2024", "event": "Opened our wellness bar and flagship store in Manhattan." }
+    ],
+    "cta": {
+      "heading": "Taste the difference.",
+      "headingItalic": "Feel the difference.",
+      "description": "Join over 50,000 people who have made Hassan Fresh Juice a part of their daily routine.",
+      "cta": "Shop Now"
+    }
+  },
+  "contact": {
+    "hero": {
+      "eyebrow": "Get In Touch",
+      "heading": "Contact Us",
+      "description": "Have a question about our products, an order, or just want to say hello? We'd love to hear from you."
+    },
+    "info": {
+      "heading": "Get in Touch",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "hours": "Hours"
+    },
+    "map": {
+      "placeholder": "Interactive map would appear here",
+      "viewOnMaps": "View on Google Maps"
+    },
+    "form": {
+      "heading": "Send a Message",
+      "name": "Your Name",
+      "email": "Email Address",
+      "subject": "Subject",
+      "subjectPlaceholder": "How can we help?",
+      "message": "Message",
+      "messagePlaceholder": "Tell us what's on your mind...",
+      "send": "Send Message",
+      "required": "Required",
+      "validEmail": "Valid email required"
+    },
+    "success": {
+      "heading": "Message Sent!",
+      "description": "Thanks for reaching out. We'll get back to you within 24 hours."
+    }
+  },
+  "products": {
+    "eyebrow": "Our Range",
+    "heading": "All Products"
+  },
+  "mobileQuickNav": {
+    "juices":    { "title": "Fresh Juices",    "description": "Cold-pressed daily from whole fruits" },
+    "smoothies": { "title": "Smoothies",        "description": "Blended to perfection with whole fruits" },
+    "breakfast": { "title": "Light Breakfast",  "description": "Fresh, light bites to start your morning" },
+    "schedule":  { "title": "My Schedule",      "description": "Plan and track your daily juice routine" },
+    "build":     { "title": "Build Your Own",   "description": "Create your perfect custom blend" }
+  }
+}
